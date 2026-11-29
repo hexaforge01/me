@@ -3,307 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Ulugbek Umarov — cybersecurity student, IELTS educator, and founder of SAT Forge.">
-  <meta name="theme-color" content="#f2efe7">
-  <title>Ulugbek Umarov — Portfolio</title>
-
+  <meta name="description" content="Ulugbek Umarov — cybersecurity student, educator, and founder of SAT Forge. Exploring security, building for learners, and making complex ideas useful.">
+  <meta name="theme-color" content="#101211">
+  <meta property="og:title" content="Ulugbek Umarov — Curiosity into practice">
+  <meta property="og:description" content="Cybersecurity, education, and useful things for the web. A portfolio by Ulugbek Umarov, based in Uzbekistan.">
+  <meta property="og:type" content="website">
+  <title>Ulugbek Umarov — Curiosity into practice</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="stars.js" defer></script>
 </head>
 <body>
-
-  <div class="blob-bg" aria-hidden="true"></div>
-<div class="page-noise" aria-hidden="true"></div>
-
-  <div class="cursor" aria-hidden="true">
-    <span class="cursor-dot"></span>
-    <span class="cursor-ring"><span class="cursor-label"></span></span>
-  </div>
-
-  <header class="site-header shell">
-    <a class="brand interactive" href="#top" data-cursor="TOP" aria-label="Go to top">
-      <span class="brand-mark">UU</span>
-      <span class="brand-name">Ulugbek<br>Umarov</span>
-    </a>
-
-    <button class="menu-button interactive" type="button" aria-label="Open navigation" aria-expanded="false" data-cursor="MENU">
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="interactive" href="#about" data-cursor="GO">About</a>
-      <a class="interactive" href="#work" data-cursor="VIEW">Work</a>
-      <a class="interactive" href="#experience" data-cursor="READ">Experience</a>
-      <a class="interactive" href="#contact" data-cursor="HELLO">Contact</a>
-    </nav>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#top" aria-label="Ulugbek Umarov, back to top">
+        <svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 7v16a12 12 0 0 0 24 0V7M15 7v16a5 5 0 0 0 10 0V7"/></svg>
+        <span>ULUGBEK<br>UMAROV<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about" data-section="about">About <span>01</span></a>
+        <a href="#work" data-section="work">Work <span>02</span></a>
+        <a href="#experience" data-section="experience">Journey <span>03</span></a>
+        <a href="#skills" data-section="skills">Skills <span>04</span></a>
+        <a class="nav-contact" href="#contact" data-section="contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
   </header>
-
-  <main id="top">
-    <section class="hero shell">
-      <p class="eyebrow reveal">
-        <span class="live-dot" aria-hidden="true"></span>
-        Cybersecurity student · Educator · Builder
-      </p>
-
-      <div class="hero-layout">
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-meta mono"><span><i class="status-dot" aria-hidden="true"></i> A work in progress. Always.</span><span>Bukhara, Uzbekistan / UZ</span></div>
+      <div class="hero-main">
         <div class="hero-copy">
-          <h1 class="reveal">I make difficult ideas <span>useful.</span></h1>
-          <p class="hero-intro reveal">
-            I’m Ulugbek Umarov from Uzbekistan. I combine education, web development, and cybersecurity to build practical tools for learners.
-          </p>
-          <div class="hero-actions reveal">
-            <a class="button button-primary interactive magnetic" href="#work" data-cursor="VIEW">Explore my work</a>
-            <a class="button button-secondary interactive magnetic" href="https://t.me/sat_forge" target="_blank" rel="noreferrer" data-cursor="OPEN">Telegram ↗</a>
-          </div>
+          <p class="eyebrow">Cybersecurity · Education · Web</p>
+          <h1 id="hero-title">ULUGBEK<br><span>UMAROV</span><span class="name-period">.</span></h1>
+          <div class="hero-statement"><span class="small-cross" aria-hidden="true">✳</span><p>Curiosity into<br><em>practice.</em></p></div>
         </div>
-
-        <aside class="score-card reveal" aria-label="Profile highlights">
-          <div class="score-card-top">
-            <span>Profile snapshot</span>
-            <span>UZ · 2026</span>
-          </div>
-
-          <div class="score-primary">
-            <span>SAT score</span>
-            <strong data-count="1380">1380</strong>
-            <small>790 Math</small>
-          </div>
-
-          <div class="score-pair">
-            <div>
-              <span>IELTS</span>
-              <strong data-count="7.0">7.0</strong>
-              <small>Overall band</small>
-            </div>
-            <div>
-              <span>Building</span>
-              <strong class="word-score">SAT<br>Forge</strong>
-              <small>Founder</small>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="marquee" aria-label="Main areas of interest">
-        <div class="marquee-track">
-          <span>CYBERSECURITY ✦</span><span>EDUCATION ✦</span><span>DIGITAL SAT ✦</span><span>WEB DEVELOPMENT ✦</span><span>COMMUNITY ✦</span>
-          <span>CYBERSECURITY ✦</span><span>EDUCATION ✦</span><span>DIGITAL SAT ✦</span><span>WEB DEVELOPMENT ✦</span><span>COMMUNITY ✦</span>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit-caption mono"><span>Different disciplines.</span><span>One direction.</span></div>
+          <svg class="orbit-sculpture" viewBox="0 0 600 600" fill="none">
+            <defs>
+              <radialGradient id="orbit-glow"><stop stop-color="#d5aa68" stop-opacity=".16"/><stop offset="1" stop-color="#d5aa68" stop-opacity="0"/></radialGradient>
+              <linearGradient id="orbit-metal" x1="80" y1="80" x2="520" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#f2dab3"/><stop offset=".4" stop-color="#c3985b"/><stop offset=".72" stop-color="#594c36"/><stop offset="1" stop-color="#d4b582"/></linearGradient>
+              <linearGradient id="core-metal" x1="250" y1="160" x2="350" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#34352d"/><stop offset="1" stop-color="#151815"/></linearGradient>
+            </defs>
+            <circle cx="300" cy="300" r="290" fill="url(#orbit-glow)"/>
+            <g class="orbit-wire" stroke="url(#orbit-metal)" stroke-width="1.2" transform="rotate(-28 300 300)">
+              <circle cx="300" cy="300" r="206"/>
+              <ellipse cx="300" cy="300" rx="206" ry="50"/><ellipse cx="300" cy="300" rx="206" ry="104"/><ellipse cx="300" cy="300" rx="206" ry="158"/>
+              <ellipse cx="300" cy="300" rx="51" ry="206"/><ellipse cx="300" cy="300" rx="106" ry="206"/><ellipse cx="300" cy="300" rx="160" ry="206"/>
+              <path d="M94 300h412M300 94v412"/>
+            </g>
+            <ellipse cx="300" cy="300" rx="271" ry="112" transform="rotate(-28 300 300)" stroke="#b58b4d" stroke-width="1"/>
+            <ellipse cx="300" cy="300" rx="260" ry="118" transform="rotate(55 300 300)" stroke="#76745c" stroke-width=".6" stroke-dasharray="3 7"/>
+            <path d="M253 225v101a47 47 0 0 0 94 0V225" stroke="#0d100e" stroke-width="51"/>
+            <path d="M253 225v101a47 47 0 0 0 94 0V225" stroke="url(#core-metal)" stroke-width="43"/>
+            <path d="M237 225v101a63 63 0 0 0 126 0V225" stroke="#c9aa74" stroke-opacity=".65" stroke-width="1"/>
+            <circle cx="520" cy="188" r="10" fill="#e0b777"/><circle cx="520" cy="188" r="18" stroke="#e0b777" stroke-opacity=".3"/>
+            <path d="M91 112h22m-11-11v22M489 480h22m-11-11v22" stroke="#8c8a75" stroke-width="1"/>
+          </svg>
+          <div class="orbit-footer mono"><span>Learning ↔ Making</span><span>001 — ∞</span></div>
         </div>
       </div>
+      <div class="hero-bottom">
+        <p>I’m a cybersecurity student, educator, and builder.<br class="desktop-break"> I turn complex ideas into useful things for learners.</p>
+        <a class="round-link" href="#work"><span>Explore my work</span><span class="round-arrow" aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-index mono"><span>Independent mind. Practical work.</span><a href="#about">Scroll to discover <span aria-hidden="true">↓</span></a></div>
     </section>
-
-    <section class="section shell" id="about">
-      <div class="section-head reveal">
-        <span>01 / About</span>
-        <span>Who I am</span>
-      </div>
-
+    <div class="discipline-strip" aria-hidden="true"><div class="shell"><span>SECURITY</span><i>✳</i><span>EDUCATION</span><i>✳</i><span>DEVELOPMENT</span><i>✳</i><span>COMMUNITY</span><i>✳</i></div></div>
+    <section class="section shell" id="about" aria-labelledby="about-title">
+      <div class="section-label mono reveal"><span><b>01</b> / The person</span><span>Behind the screen</span></div>
       <div class="about-layout">
-        <h2 class="display-title reveal">Scores opened doors.<br>Building gave me direction.</h2>
-        <div class="about-text reveal">
-          <p>I enjoy taking complex material and turning it into something clear, practical, and usable. That mindset connects my teaching experience with my interest in technology.</p>
-          <p>Teaching IELTS showed me how learners struggle and improve. SAT Forge grew from that same observation: focused practice works best when the experience is simple, structured, and motivating.</p>
+        <h2 class="section-title reveal" id="about-title">A learner.<br>A teacher.<br><em>A builder.</em></h2>
+        <div class="about-copy reveal">
+          <p class="lead">The best way to understand<br class="desktop-break"> something? Make it useful.</p>
+          <p>I’m Ulugbek Umarov, based in Bukhara, Uzbekistan. My interests sit where education meets technology: how we learn, what we build, and how we keep it secure.</p>
+          <p>Teaching IELTS taught me to make difficult things clear. Building SAT Forge gave that approach a new home. Studying cybersecurity keeps me asking how things work beneath the surface.</p>
+          <dl class="profile-details"><div><dt>Based in</dt><dd>Bukhara, Uzbekistan</dd></div><div><dt>Focused on</dt><dd>Cybersecurity & educational tools</dd></div><div><dt>Languages</dt><dd>Uzbek · English · Russian</dd></div></dl>
         </div>
       </div>
-
-      <div class="principles">
-        <article class="principle reveal interactive" data-cursor="01">
-          <span>01</span>
-          <h3>Build for real people</h3>
-          <p>I value useful working products more than impressive ideas that remain unfinished.</p>
-        </article>
-        <article class="principle reveal interactive" data-cursor="02">
-          <span>02</span>
-          <h3>Explain with clarity</h3>
-          <p>Good teaching removes needless complexity without removing accuracy.</p>
-        </article>
-        <article class="principle reveal interactive" data-cursor="03">
-          <span>03</span>
-          <h3>Improve through feedback</h3>
-          <p>I learn by building, testing, listening, fixing, and repeating the process.</p>
+      <div class="credentials reveal" aria-label="Academic highlights">
+        <div class="credential"><span class="mono">SAT / Total score</span><strong>1380<span>/1600</span></strong><p>790 in Mathematics</p></div>
+        <div class="credential"><span class="mono">IELTS / Overall band</span><strong>7.0<span>/9</span></strong><p>A foundation for teaching</p></div>
+        <div class="credential credential-note"><span class="mono">The approach</span><p>Learn deeply.<br>Explain clearly.<br><em>Build with purpose.</em></p></div>
+      </div>
+    </section>
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-label mono reveal"><span><b>02</b> / Selected work</span><span>From an idea to a tool</span></div>
+        <div class="section-heading reveal"><h2 class="section-title" id="work-title">Built for<br><em>the next step.</em></h2><p>Practical tools shaped by<br>the experience of learning.</p></div>
+        <article class="featured-project reveal">
+          <a class="project-stage" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer" aria-label="Visit SAT Forge (opens in a new tab)">
+            <div class="stage-top mono"><span><i class="status-dot" aria-hidden="true"></i> Featured project</span><span>01 / SAT Forge</span></div>
+            <div class="forge-art" aria-hidden="true"><span class="forge-star">✳</span><span>SAT<span class="forge-outline">FORGE</span></span></div>
+            <div class="stage-bottom"><span class="mono">Practice with purpose.</span><span class="project-open" aria-hidden="true">↗</span></div>
+          </a>
+          <div class="project-description">
+            <div><p class="eyebrow">Founder / Education platform</p><h3>SAT Forge<span aria-hidden="true">↗</span></h3></div>
+            <div><p>A Digital SAT practice platform built around a simple idea: preparation should be focused, structured, and easy to navigate.</p><ul class="tags" aria-label="Project areas"><li>Digital SAT</li><li>Web development</li><li>Student tools</li></ul><div class="project-links"><a class="text-link" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">Explore the platform <span aria-hidden="true">↗</span></a><a class="text-link secondary-link" href="https://t.me/sat_forge" target="_blank" rel="noopener noreferrer">Telegram community <span aria-hidden="true">↗</span></a></div></div>
+          </div>
         </article>
       </div>
     </section>
-
-    <section class="section shell" id="work">
-      <div class="section-head reveal">
-        <span>02 / Featured work</span>
-        <span>Selected project</span>
-      </div>
-
-      <article class="project-card reveal">
-        <div class="project-content">
-          <p class="project-kicker">Education platform · Project 001</p>
-          <h2>SAT<br><span>FORGE</span></h2>
-          <p class="project-description">
-            A focused Digital SAT practice platform designed to make full-length adaptive preparation cleaner, easier to navigate, and more useful for students.
-          </p>
-
-          <ul class="project-tags" aria-label="Project categories">
-            <li>Digital SAT</li>
-            <li>Product design</li>
-            <li>Web development</li>
-            <li>Student tools</li>
-          </ul>
-
-          <div class="project-actions">
-            <a class="project-link interactive magnetic" href="https://sat-forge.cc" target="_blank" rel="noreferrer" data-cursor="OPEN">Visit website ↗</a>
-            <a class="project-link interactive magnetic" href="https://t.me/sat_forge" target="_blank" rel="noreferrer" data-cursor="JOIN">Join channel ↗</a>
-          </div>
-        </div>
-
-        <div class="project-visual" data-parallax>
-          <div class="visual-label">LIVE PROJECT / SAT-FORGE.CC</div>
-          <div class="browser-mockup interactive" data-cursor="OPEN">
-            <div class="browser-bar">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <span>sat-forge.cc</span>
-            </div>
-            <div class="browser-page">
-              <div class="forge-wordmark">SAT<span>FORGE</span></div>
-              <p>Full-length adaptive Digital SAT practice.</p>
-              <div class="browser-rule"></div>
-              <div class="module-grid">
-                <div><b>01</b><span>Reading & Writing</span></div>
-                <div><b>02</b><span>Math</span></div>
-              </div>
-              <div class="mock-cta">START PRACTICE →</div>
-            </div>
-          </div>
-          <span class="visual-number">001</span>
-        </div>
-      </article>
-      <article class="project-card reveal" style="margin-top: 64px;">
-        <div class="project-content">
-          <p class="project-kicker">Education platform · Project 002</p>
-          <h2>IELTS<br><span>FORGE</span></h2>
-          <p class="project-description">
-            A specialized IELTS preparation tool aiming to provide structured feedback and rigorous practice to elevate speaking and writing bands.
-          </p>
-
-          <ul class="project-tags" aria-label="Project categories">
-            <li>IELTS Prep</li>
-            <li>Interactive Learning</li>
-            <li>Web development</li>
-            <li>Student tools</li>
-          </ul>
-
-          <div class="project-actions">
-            <a class="project-link interactive magnetic" href="https://ielts-forge.cc" target="_blank" rel="noreferrer" data-cursor="OPEN">Visit website ↗</a>
-            <a class="project-link interactive magnetic" href="https://t.me/sat_forge" target="_blank" rel="noreferrer" data-cursor="JOIN">Join channel ↗</a>
-          </div>
-        </div>
-
-        <div class="project-visual project-visual-ielts" data-parallax>
-          <div class="visual-label">LIVE PROJECT / IELTS-FORGE.CC</div>
-          <div class="browser-mockup interactive" data-cursor="OPEN">
-            <div class="browser-bar">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <span>ielts-forge.cc</span>
-            </div>
-            <div class="browser-page">
-              <div class="forge-wordmark">IELTS<span>FORGE</span></div>
-              <p>Elevate your IELTS bands through structured practice.</p>
-              <div class="browser-rule"></div>
-              <div class="module-grid">
-                <div><b>01</b><span>Speaking</span></div>
-                <div><b>02</b><span>Writing</span></div>
-              </div>
-              <div class="mock-cta">START PREPARING →</div>
-            </div>
-          </div>
-          <span class="visual-number">002</span>
-        </div>
-      </article>
-
-    </section>
-
-    <section class="section shell" id="experience">
-      <div class="section-head reveal">
-        <span>03 / Experience</span>
-        <span>Education + technology</span>
-      </div>
-
-      <div class="experience-intro">
-        <h2 class="display-title reveal">A learner who also teaches and builds.</h2>
-        <p class="reveal">My work has one common goal: helping people understand, practice, and make visible progress.</p>
-      </div>
-
-      <div class="timeline">
-        <article class="timeline-row reveal interactive" data-cursor="NOW">
-          <span class="timeline-date">Present</span>
-          <div>
-            <h3>Founder · SAT Forge</h3>
-            <p>Building a Digital SAT practice platform and growing a learning community through the @sat_forge Telegram channel.</p>
-          </div>
-          <span class="timeline-type">Product</span>
-        </article>
-        <article class="timeline-row reveal interactive" data-cursor="TEACH">
-          <span class="timeline-date">Experience</span>
-          <div>
-            <h3>IELTS Teacher</h3>
-            <p>Helped learners improve English skills, exam strategy, and confidence through clear explanations and structured practice.</p>
-          </div>
-          <span class="timeline-type">Education</span>
-        </article>
-        <article class="timeline-row reveal interactive" data-cursor="LEARN">
-          <span class="timeline-date">Current</span>
-          <div>
-            <h3>Cybersecurity Student</h3>
-            <p>Developing foundations in programming, Linux, networking, web security, and ethical hacking.</p>
-          </div>
-          <span class="timeline-type">Security</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell skills" id="skills">
-      <div class="section-head reveal">
-        <span>04 / Capabilities</span>
-        <span>What I bring</span>
-      </div>
-
-      <div class="skills-layout">
-        <h2 class="display-title reveal">Useful skills.<br>Still expanding.</h2>
-        <div class="skill-list">
-          <article class="skill-row reveal">
-            <span>01</span><h3>Education</h3><p>IELTS guidance, exam strategy, lesson planning, and learner-focused explanations.</p>
-          </article>
-          <article class="skill-row reveal">
-            <span>02</span><h3>Web</h3><p>HTML, CSS, JavaScript, responsive interfaces, and deployment workflows.</p>
-          </article>
-          <article class="skill-row reveal">
-            <span>03</span><h3>Cybersecurity</h3><p>Linux fundamentals, networking basics, CTF practice, and ethical security concepts.</p>
-          </article>
-          <article class="skill-row reveal">
-            <span>04</span><h3>Communication</h3><p>English, Uzbek, Russian, public speaking, and educational content creation.</p>
-          </article>
+    <section class="section shell" id="experience" aria-labelledby="experience-title">
+      <div class="section-label mono reveal"><span><b>03</b> / The journey</span><span>Learning goes both ways</span></div>
+      <div class="journey-layout">
+        <div class="journey-intro reveal"><h2 class="section-title" id="experience-title">Different paths.<br><em>Shared purpose.</em></h2><p>Helping people understand, practice,<br>and make meaningful progress.</p><span class="journey-asterisk" aria-hidden="true">✳</span></div>
+        <div class="timeline">
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Now / Building</span><span>01</span></div><h3>Founder, SAT Forge</h3><p>Building a Digital SAT practice platform and a learning community through the @sat_forge Telegram channel.</p><span class="timeline-tag">Product & community</span></article>
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Experience / Teaching</span><span>02</span></div><h3>IELTS educator</h3><p>Helping learners develop English skills, exam strategy, and confidence through clear explanations and structured practice.</p><span class="timeline-tag">Education & communication</span></article>
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Ongoing / Learning</span><span>03</span></div><h3>Cybersecurity student</h3><p>Developing foundations in programming, Linux, networking, web security, and ethical hacking.</p><span class="timeline-tag">Security & problem solving</span></article>
         </div>
       </div>
     </section>
-
-    <section class="section shell contact" id="contact">
-      <div class="contact-card reveal">
-        <p>Have a project, idea, or useful opportunity?</p>
-        <h2>Let’s build something that helps people learn.</h2>
-        <div class="contact-actions">
-          <a class="button button-light interactive magnetic" href="https://t.me/sat_forge" target="_blank" rel="noreferrer" data-cursor="CHAT">Contact on Telegram ↗</a>
-          <a class="contact-link interactive" href="https://sat-forge.cc" target="_blank" rel="noreferrer" data-cursor="OPEN">sat-forge.cc ↗</a>
-        </div>
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-label mono reveal"><span><b>04</b> / The toolkit</span><span>Always expanding</span></div>
+      <div class="section-heading reveal"><h2 class="section-title" id="skills-title">What I bring<br><em>to the table.</em></h2><p>A mix of technical curiosity<br>and a teacher’s perspective.</p></div>
+      <div class="skill-grid">
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">[ / ]</span><h3>Web development</h3><p>Turning ideas into clear, responsive experiences.</p><ul><li>HTML & CSS</li><li>JavaScript</li><li>Responsive interfaces</li><li>Deployment workflows</li></ul></article>
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">&lt; + &gt;</span><h3>Cybersecurity</h3><p>Learning how systems work, and how to protect them.</p><ul><li>Linux fundamentals</li><li>Networking basics</li><li>CTF practice</li><li>Ethical security concepts</li></ul></article>
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">{ a }</span><h3>Education & people</h3><p>Making complex material easier to understand.</p><ul><li>IELTS guidance</li><li>Exam strategy</li><li>Lesson planning</li><li>Educational content</li></ul></article>
+      </div>
+    </section>
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="section-label mono reveal"><span><b>05</b> / A conversation</span><span>Bukhara, UZ · <time id="local-time" aria-label="Current time in Uzbekistan">UTC+5</time></span></div>
+        <p class="contact-intro reveal">A project, an idea, or a useful opportunity?</p>
+        <h2 class="contact-title reveal" id="contact-title">LET’S MAKE<br><em>IT MATTER.</em><span aria-hidden="true">↗</span></h2>
+        <div class="contact-bottom reveal"><a class="contact-button" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message @ulugbekumarov_1 <span aria-hidden="true">↗</span></a><p>Good things often start<br>with a simple hello.</p></div>
+        <div class="social-links mono"><a href="https://github.com/hexaforge01" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><a href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">SAT Forge <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   </main>
-
-  <footer class="footer shell">
-    <span>© <span id="year"></span> Ulugbek Umarov</span>
-    <span>Bukhara, Uzbekistan · GMT+5</span>
-    <a class="interactive" href="#top" data-cursor="TOP">Back to top ↑</a>
-  </footer>
-
-  <script src="script.js"></script>
+  <footer class="site-footer shell mono"><span>© <span id="year">2026</span> Ulugbek Umarov</span><span>Made with curiosity & intention.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
