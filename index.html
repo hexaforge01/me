@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="stars.js" defer></script>
+  <script src="flower.js" defer></script>
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -46,30 +47,16 @@
           <h1 id="hero-title">ULUGBEK<br><span>UMAROV</span><span class="name-period">.</span></h1>
           <div class="hero-statement"><span class="small-cross" aria-hidden="true">✳</span><p>Curiosity into<br><em>practice.</em></p></div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit-caption mono"><span>Different disciplines.</span><span>One direction.</span></div>
-          <svg class="orbit-sculpture" viewBox="0 0 600 600" fill="none">
-            <defs>
-              <radialGradient id="orbit-glow"><stop stop-color="#d5aa68" stop-opacity=".16"/><stop offset="1" stop-color="#d5aa68" stop-opacity="0"/></radialGradient>
-              <linearGradient id="orbit-metal" x1="80" y1="80" x2="520" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#f2dab3"/><stop offset=".4" stop-color="#c3985b"/><stop offset=".72" stop-color="#594c36"/><stop offset="1" stop-color="#d4b582"/></linearGradient>
-              <linearGradient id="core-metal" x1="250" y1="160" x2="350" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#34352d"/><stop offset="1" stop-color="#151815"/></linearGradient>
-            </defs>
-            <circle cx="300" cy="300" r="290" fill="url(#orbit-glow)"/>
-            <g class="orbit-wire" stroke="url(#orbit-metal)" stroke-width="1.2" transform="rotate(-28 300 300)">
-              <circle cx="300" cy="300" r="206"/>
-              <ellipse cx="300" cy="300" rx="206" ry="50"/><ellipse cx="300" cy="300" rx="206" ry="104"/><ellipse cx="300" cy="300" rx="206" ry="158"/>
-              <ellipse cx="300" cy="300" rx="51" ry="206"/><ellipse cx="300" cy="300" rx="106" ry="206"/><ellipse cx="300" cy="300" rx="160" ry="206"/>
-              <path d="M94 300h412M300 94v412"/>
-            </g>
-            <ellipse cx="300" cy="300" rx="271" ry="112" transform="rotate(-28 300 300)" stroke="#b58b4d" stroke-width="1"/>
-            <ellipse cx="300" cy="300" rx="260" ry="118" transform="rotate(55 300 300)" stroke="#76745c" stroke-width=".6" stroke-dasharray="3 7"/>
-            <path d="M253 225v101a47 47 0 0 0 94 0V225" stroke="#0d100e" stroke-width="51"/>
-            <path d="M253 225v101a47 47 0 0 0 94 0V225" stroke="url(#core-metal)" stroke-width="43"/>
-            <path d="M237 225v101a63 63 0 0 0 126 0V225" stroke="#c9aa74" stroke-opacity=".65" stroke-width="1"/>
-            <circle cx="520" cy="188" r="10" fill="#e0b777"/><circle cx="520" cy="188" r="18" stroke="#e0b777" stroke-opacity=".3"/>
-            <path d="M91 112h22m-11-11v22M489 480h22m-11-11v22" stroke="#8c8a75" stroke-width="1"/>
-          </svg>
-          <div class="orbit-footer mono"><span>Learning ↔ Making</span><span>001 — ∞</span></div>
+        <div class="hero-art flower-art">
+          <div class="flower-caption mono"><span>Curiosity in bloom.</span><span>Always growing.</span></div>
+          <div class="flower-scene" role="img" aria-label="Pink lilies in a three-dimensional floral sculpture.">
+            <img class="flower-fallback" src="flower-fallback.svg" alt="" width="600" height="640" aria-hidden="true">
+            <canvas id="flower-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="flower-footer">
+            <p id="flower-hint">A little room to grow.</p>
+            <button class="flower-toggle" type="button" aria-label="Pause flower animation" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
+          </div>
         </div>
       </div>
       <div class="hero-bottom">
@@ -146,3 +133,4 @@
   <footer class="site-footer shell mono"><span>© <span id="year">2026</span> Ulugbek Umarov</span><span>Made with curiosity & intention.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
+
