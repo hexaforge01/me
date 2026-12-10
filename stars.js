@@ -21,6 +21,8 @@
   let resizeTimer = null;
   let previousTime = 0;
   let animationTime = 0;
+  const waves = [];
+  const trail = [];
 
   const createStar = () => ({
     nx: Math.random(),
@@ -60,8 +62,28 @@
     pointer.active = false;
   };
 
-  const paint = (delta, animate) => {
+  const paint = (delta, animate, elapsed = delta) => {
     context.clearRect(0, 0, width, height);
+    if (animate) {
+      for (let i = waves.length - 1; i >= 0; i--) {
+        waves[i].age += elapsed;
+        if (waves[i].age > 1.5) waves.splice(i, 1);
+      }
+      for (let i = trail.length - 1; i >= 0; i--) {
+        trail[i].life -= elapsed;
+        if (trail[i].life <= 0) trail.splice(i, 1);
+      }
+      context.strokeStyle = '#d6b078'; context.lineWidth = .65;
+      for (let i = 1; i < trail.length; i++) {
+        if (Math.hypot(trail[i].x-trail[i-1].x,trail[i].y-trail[i-1].y) > 100) continue;
+        context.globalAlpha = Math.max(0,trail[i].life/.65)*.32;
+        context.beginPath(); context.moveTo(trail[i-1].x,trail[i-1].y); context.lineTo(trail[i].x,trail[i].y); context.stroke();
+      }
+      for (const wave of waves) {
+        context.globalAlpha = (1-wave.age/1.5)*.21;
+        context.beginPath(); context.arc(wave.x,wave.y,wave.age*280,0,Math.PI*2); context.stroke();
+      }
+    }
     for (const star of stars) {
       if (animate) {
         // Drift is measured in CSS pixels, independent of the display density.
@@ -81,6 +103,15 @@
             const directionY = distance > 0.1 ? dy / distance : Math.sin(star.phase);
             forceX += directionX * force;
             forceY += directionY * force;
+          }
+        }
+        for (const wave of waves) {
+          const dx = star.nx*width+star.offsetX-wave.x, dy = star.ny*height+star.offsetY-wave.y;
+          const distance = Math.max(1,Math.hypot(dx,dy));
+          const band = Math.abs(distance-wave.age*280);
+          if (band < 35) {
+            const push = 1800*(1-wave.age/1.5)*(1-band/35);
+            forceX += dx/distance*push; forceY += dy/distance*push;
           }
         }
         const damping = Math.exp(-5 * delta);
@@ -109,15 +140,17 @@
   const tick = (now) => {
     frame = null;
     if (document.hidden || motion.matches) return;
-    const delta = previousTime ? Math.min(0.033, Math.max(0, (now - previousTime) / 1000)) : 0;
+    const elapsed = previousTime ? Math.min(1, Math.max(0, (now - previousTime) / 1000)) : 0;
+    const delta = Math.min(.033, elapsed);
     previousTime = now;
-    animationTime += delta;
-    paint(delta, true);
+    animationTime += elapsed;
+    paint(delta, true, elapsed);
     frame = window.requestAnimationFrame(tick);
   };
 
   const synchronize = () => {
     stop();
+    if (document.hidden || motion.matches) { waves.length = 0; trail.length = 0; }
     if (document.hidden) return;
     if (motion.matches) {
       pointer.active = false;
@@ -141,6 +174,16 @@
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     pointer.active = true;
+    const last = trail[trail.length-1];
+    if (!last || Math.hypot(last.x-pointer.x,last.y-pointer.y) > 5) {
+      if (trail.length >= 30) trail.shift();
+      trail.push({x:pointer.x,y:pointer.y,life:.65});
+    }
+  }, { passive: true });
+  window.addEventListener('click', event => {
+    if (motion.matches || document.hidden || event.button !== 0 || event.target?.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) return;
+    if (waves.length >= 3) waves.shift();
+    waves.push({x:event.clientX,y:event.clientY,age:0});
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pointer.active = false; });
   window.addEventListener('blur', () => { pointer.active = false; });
@@ -156,3 +199,4 @@
   resize();
   synchronize();
 })();
+
