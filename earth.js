@@ -11,6 +11,7 @@
   const modeButton = document.querySelector('.earth-mode');
   const resetButton = document.querySelector('.earth-reset');
   const pauseButton = document.querySelector('.earth-pause');
+  const scatterButton = document.querySelector('.earth-scatter');
   const hint = document.getElementById('earth-hint');
   const homeLabel = document.querySelector('.earth-home');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,7 +19,7 @@
   const TAU = Math.PI * 2;
   const homeYaw = 64.43 * Math.PI / 180;
   const homeTilt = 23 * Math.PI / 180;
-  let gl, ink, program, texture;
+  let gl, ink, program, texture, surfaceBuffer, dustProgram, dustBuffer, particleCount;
   let ready = false, visible = true, paused = false, frame = null, last = 0;
   let width = 1, height = 1, ratio = 1, elapsed = 0;
   let yaw = homeYaw, tilt = homeTilt, velocity = 0, mode = 0, targetMode = 0;
@@ -26,6 +27,8 @@
   let pointer = null;
   const waves = [];
   const uniforms = {};
+  const dustUniforms = {};
+  const dust = { x: 0, y: 0, amount: 0, target: 0, until: 0, kind: 'mouse' };
 
   const vertexSource = `
     attribute vec2 aPosition;
@@ -36,15 +39,15 @@
     precision mediump float;
     varying vec2 vUV;
     uniform sampler2D uLand;
-    uniform float uAspect, uYaw, uTilt, uMode, uTime, uPulse;
+    uniform float uAspect, uYaw, uTilt, uMode, uTime, uPulse, uDust;
     const float PI = 3.14159265;
     void main() {
       vec2 p = (vUV - 0.5) * vec2(uAspect, 1.0) * 2.0 / 0.71;
       float r = length(p);
       if (r > 1.0) {
-        float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24;
+        float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24 * (1.0-uDust*.85);
         if (r > 1.35) discard;
-        gl_FragColor = vec4(0.25, 0.65, 0.70, atmosphere);
+        gl_FragColor = vec4(vec3(0.25, 0.65, 0.70)*atmosphere, atmosphere);
         return;
       }
       vec3 n = vec3(p, sqrt(max(0.0, 1.0 - dot(p, p))));
@@ -70,7 +73,60 @@
       color += ripple*vec3(0.16,0.29,0.24);
       float rim = pow(1.0-n.z,3.0);
       color += rim*vec3(0.09,0.32,0.39);
-      gl_FragColor = vec4(color,1.0);
+      float alpha = 1.0-smoothstep(0.05,0.86,uDust);
+      gl_FragColor = vec4(color*alpha,alpha);
+    }
+  `;
+
+  // Real sphere particles move in 3D; they are not a cursor trail painted over Earth.
+  const dustVertexSource = `
+    precision highp float;
+    attribute vec3 aPosition;
+    attribute float aSeed;
+    uniform float uAspect, uYaw, uTilt, uTime, uDust, uPixelRatio;
+    uniform vec2 uCursor;
+    varying vec2 vUV;
+    varying float vLight, vAlpha, vHeat;
+    const float PI = 3.14159265;
+    void main() {
+      float cy=cos(uYaw), sy=sin(uYaw), ct=cos(uTilt), st=sin(uTilt);
+      vec3 rotated=vec3(cy*aPosition.x-sy*aPosition.z,aPosition.y,sy*aPosition.x+cy*aPosition.z);
+      vec3 p=vec3(rotated.x,ct*rotated.y-st*rotated.z,st*rotated.y+ct*rotated.z);
+      vUV=vec2(atan(aPosition.x,aPosition.z)/(2.0*PI)+0.5,0.5-asin(clamp(aPosition.y,-1.0,1.0))/PI);
+      vLight=max(0.0,dot(p,normalize(vec3(-0.55,0.55,0.9))));
+      vec2 delta=p.xy-uCursor;
+      float distanceToCursor=length(delta);
+      float local=1.0-smoothstep(0.08,1.1,distanceToCursor);
+      float angle=aSeed*PI*2.0;
+      vec2 direction=normalize(delta+vec2(cos(angle),sin(angle))*.075+vec2(.001));
+      vec2 tangent=vec2(-direction.y,direction.x);
+      float burst=uDust*(.055+local*(.35+aSeed*.75));
+      vec3 wander=vec3(sin(angle*3.0+uTime*.75),cos(angle*4.0-uTime*.65),sin(angle*2.0+uTime*.5));
+      vec3 displaced=p+vec3(direction*burst+tangent*uDust*local*.32,0.0)+wander*uDust*(.14+local*.22);
+      displaced.z+=uDust*local*sin(angle)*.4;
+      float depth=1.0/(1.0-displaced.z*.12*uDust);
+      gl_Position=vec4(displaced.xy*depth*vec2(.71/uAspect,.71),0.0,1.0);
+      gl_PointSize=(1.05+aSeed*.95+local*uDust*.75)*uPixelRatio;
+      vAlpha=smoothstep(-.12,.14,p.z)*smoothstep(0.015,.3,uDust)*(.6+aSeed*.4);
+      vHeat=local*uDust;
+    }
+  `;
+  const dustFragmentSource = `
+    precision mediump float;
+    uniform sampler2D uLand;
+    uniform float uMode;
+    varying vec2 vUV;
+    varying float vLight, vAlpha, vHeat;
+    void main() {
+      float point=length(gl_PointCoord-.5);
+      if(point>.5) discard;
+      float land=texture2D(uLand,vUV).r;
+      vec3 ocean=mix(vec3(.08,.24,.32),vec3(.19,.52,.62),vLight);
+      vec3 ground=mix(vec3(.23,.43,.33),vec3(.65,.83,.6),vLight);
+      vec3 color=mix(ocean,ground,land);
+      color=mix(color,vec3(.91,.72,.44),vHeat*.38+uMode*.15);
+      float alpha=(1.0-smoothstep(.28,.5,point))*vAlpha;
+      gl_FragColor=vec4(color*alpha,alpha);
     }
   `;
 
@@ -80,6 +136,57 @@
     gl.compileShader(result);
     if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) throw new Error('Earth shader unavailable');
     return result;
+  };
+
+  const linkProgram = (vertex, fragment) => {
+    const result=gl.createProgram();
+    gl.attachShader(result,shader(gl.VERTEX_SHADER,vertex));
+    gl.attachShader(result,shader(gl.FRAGMENT_SHADER,fragment));
+    gl.linkProgram(result);
+    if(!gl.getProgramParameter(result,gl.LINK_STATUS)) throw new Error('Earth program unavailable');
+    return result;
+  };
+  const bindSurface = () => {
+    gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,surfaceBuffer);
+    const attribute=gl.getAttribLocation(program,'aPosition');
+    gl.enableVertexAttribArray(attribute); gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
+    const seed=gl.getAttribLocation(dustProgram,'aSeed');
+    if(seed!==attribute) gl.disableVertexAttribArray(seed);
+  };
+  const initializeDust = () => {
+    dustProgram=linkProgram(dustVertexSource,dustFragmentSource);
+    particleCount=coarse.matches||width<=760?26000:52000;
+    const particles=new Float32Array(particleCount*4);
+    for(let i=0;i<particleCount;i++) {
+      const y=1-2*(i+.5)/particleCount;
+      const radius=Math.sqrt(1-y*y), angle=i*2.399963229728653;
+      particles[i*4]=Math.sin(angle)*radius;
+      particles[i*4+1]=y;
+      particles[i*4+2]=Math.cos(angle)*radius;
+      const random=Math.sin(i*127.1+311.7)*43758.5453;
+      particles[i*4+3]=random-Math.floor(random);
+    }
+    dustBuffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,particles,gl.STATIC_DRAW);
+    for(const name of ['uAspect','uYaw','uTilt','uTime','uDust','uPixelRatio','uCursor','uMode']) dustUniforms[name]=gl.getUniformLocation(dustProgram,name);
+    gl.useProgram(dustProgram);gl.uniform1i(gl.getUniformLocation(dustProgram,'uLand'),0);
+  };
+
+  const clearDust = () => { dust.target=0; dust.until=0; };
+  const resetDust = () => { clearDust(); dust.amount=0; };
+  const trackDust = (event) => {
+    if(!ready||paused||reduced.matches||!visible||document.hidden) return;
+    if(event.pointerType==='touch' && (!pointer || pointer.axis==='vertical')) return;
+    const box=scene.getBoundingClientRect(), radius=height*.355;
+    dust.x=(event.clientX-box.left-width/2)/radius;
+    dust.y=(height/2-(event.clientY-box.top))/radius;
+    const distance=Math.hypot(dust.x,dust.y);
+    dust.target=Math.max(0,Math.min(1,(1.65-distance)/.45));
+    dust.kind=event.pointerType==='touch'?'touch':'mouse';dust.until=0;
+  };
+  const scatter = () => {
+    if(!ready||paused||reduced.matches) return;
+    dust.x=0;dust.y=0;dust.target=1;dust.kind='burst';dust.until=performance.now()+1500;start();
   };
 
   const project = (point) => {
@@ -121,9 +228,9 @@
     }
     const latitude=39.77*Math.PI/180;
     const home=project([Math.cos(latitude)*Math.sin(homeYaw),Math.sin(latitude),Math.cos(latitude)*Math.cos(homeYaw)]);
-    homeLabel.style.opacity=home.z>.15?'1':'0';
+    homeLabel.style.opacity=home.z>.15?String(1-dust.amount):'0';
     homeLabel.style.left=`${home.x}px`; homeLabel.style.top=`${home.y}px`;
-    if (home.z>0) {
+    if (home.z>0 && dust.amount<.6) {
       ink.fillStyle='#f0c889'; ink.beginPath(); ink.arc(home.x,home.y,3,0,TAU); ink.fill();
       ink.strokeStyle='#d6b07866'; ink.lineWidth=1;
       ink.beginPath(); ink.arc(home.x,home.y,7+(reduced.matches?0:(Math.sin(elapsed*2)+1)*3),0,TAU); ink.stroke();
@@ -137,14 +244,28 @@
 
   const draw = () => {
     if (!ready || !visible || document.hidden) return;
-    gl.useProgram(program);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    bindSurface();
     gl.uniform1f(uniforms.uAspect,width/height);
     gl.uniform1f(uniforms.uYaw,yaw);
     gl.uniform1f(uniforms.uTilt,tilt);
     gl.uniform1f(uniforms.uMode,mode);
     gl.uniform1f(uniforms.uTime,elapsed);
     gl.uniform1f(uniforms.uPulse,pulse || 1);
+    gl.uniform1f(uniforms.uDust,dust.amount);
     gl.drawArrays(gl.TRIANGLES,0,6);
+    if(dust.amount>.002) {
+      gl.useProgram(dustProgram);gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);
+      const position=gl.getAttribLocation(dustProgram,'aPosition'), seed=gl.getAttribLocation(dustProgram,'aSeed');
+      gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,3,gl.FLOAT,false,16,0);
+      gl.enableVertexAttribArray(seed);gl.vertexAttribPointer(seed,1,gl.FLOAT,false,16,12);
+      gl.uniform1f(dustUniforms.uAspect,width/height);
+      gl.uniform1f(dustUniforms.uYaw,yaw);gl.uniform1f(dustUniforms.uTilt,tilt);
+      gl.uniform1f(dustUniforms.uTime,elapsed);gl.uniform1f(dustUniforms.uDust,dust.amount);
+      gl.uniform1f(dustUniforms.uMode,mode);gl.uniform1f(dustUniforms.uPixelRatio,ratio);
+      gl.uniform2f(dustUniforms.uCursor,dust.x,dust.y);
+      gl.drawArrays(gl.POINTS,0,particleCount);
+    }
     paintOrbits();
   };
 
@@ -160,8 +281,11 @@
       if (Math.abs(difference)<.001 && Math.abs(homeTilt-tilt)<.001) returning=false;
     } else if (!pointer) {
       yaw+=velocity*dt; velocity*=Math.exp(-dt*4);
-      if (now>interactionUntil) yaw+=dt*.035;
+      if (now>interactionUntil) yaw+=dt*.035*(1-dust.amount);
     }
+    if(dust.until && now>dust.until) clearDust();
+    dust.amount+=(dust.target-dust.amount)*(1-Math.exp(-dt*(dust.target>dust.amount?7:3.5)));
+    if(dust.amount<.0005 && !dust.target) dust.amount=0;
     mode+=(targetMode-mode)*Math.min(1,dt*6);
     pulse=Math.min(1,pulse+realDt*.65);
     for (let i=waves.length-1;i>=0;i--) { waves[i].age+=realDt; if (waves[i].age>1.3) waves.splice(i,1); }
@@ -187,8 +311,9 @@
 
   const updateHint = () => {
     const manualOnly = reduced.matches || paused;
-    hint.textContent = ready ? (manualOnly ? (coarse.matches?'Swipe sideways to orbit. Try Signal view.':'Drag or use arrow keys to orbit. Try Signal view.') : (coarse.matches?'Swipe sideways to orbit. Tap to send a signal.':'Drag to orbit. Click to send a signal. Arrow keys work too.')) : 'One planet. Endless things to figure out.';
-    drag.setAttribute('aria-label', 'Rotate Earth. Drag horizontally or use the left and right arrow keys.' + (manualOnly ? '' : ' Press Enter to send a signal.'));
+    hint.textContent = ready ? (manualOnly ? (coarse.matches?'Swipe sideways to orbit. Try Signal view.':'Drag or use arrow keys to orbit. Try Signal view.') : (coarse.matches?'Touch Earth to scatter it. Swipe sideways to rotate.':'Move near Earth to turn it into dust. Move away to reform.')) : 'One planet. Endless things to figure out.';
+    drag.setAttribute('aria-label', 'Interactive Earth. Drag horizontally or use left and right arrow keys to rotate.' + (manualOnly ? '' : ' Move the cursor nearby or press Enter to scatter Earth into dust.'));
+    scatterButton.disabled=manualOnly;
     pauseButton.hidden=reduced.matches;
     pauseButton.textContent=paused?'Resume motion':'Pause motion';
     pauseButton.setAttribute('aria-pressed',String(paused));
@@ -205,10 +330,13 @@
     const previous=pointer; pointer=null;
     art.classList.remove('is-dragging');
     if (drag.hasPointerCapture?.(previous.id)) drag.releasePointerCapture(previous.id);
-    if (cancelled || previous.axis==='vertical') velocity=0;
+    if (cancelled || previous.axis==='vertical') {velocity=0;clearDust();}
     else if (!previous.axis) {
       const box=scene.getBoundingClientRect();
       sendSignal((previous.x-box.left)/width,(previous.y-box.top)/height);
+    }
+    if(previous.kind==='touch' && !cancelled && previous.axis!=='vertical') {
+      dust.until=performance.now()+800;
     }
   };
 
@@ -216,7 +344,8 @@
     if (pointer) { release({pointerId:pointer.id},true); return; }
     if (!event.isPrimary || (event.pointerType==='mouse' && event.button!==0)) return;
     returning=false; velocity=0; interactionUntil=performance.now()+6000;
-    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,time:event.timeStamp,axis:null};
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,time:event.timeStamp,axis:null,kind:event.pointerType};
+    trackDust(event);
     // Touch browsers keep scrolling/pinch gestures; capture after horizontal intent.
     if (event.pointerType==='mouse') drag.setPointerCapture(event.pointerId);
   });
@@ -226,6 +355,7 @@
     if (!pointer.axis && Math.hypot(dx,dy)>7) {
       pointer.axis=Math.abs(dx)>Math.abs(dy)?'horizontal':'vertical';
       if (pointer.axis==='horizontal') { drag.setPointerCapture(event.pointerId); art.classList.add('is-dragging'); }
+      else clearDust();
     }
     if (pointer.axis==='horizontal') {
       const step=(event.clientX-pointer.x)*.008;
@@ -235,10 +365,14 @@
     }
     pointer.x=event.clientX; pointer.y=event.clientY; pointer.time=event.timeStamp;
   });
+  window.addEventListener('pointermove',trackDust,{passive:true});
+  window.addEventListener('pointerout',event=>{if(!event.relatedTarget) clearDust();});
+  window.addEventListener('scroll',()=>{if(dust.kind!=='burst') clearDust();},{passive:true});
   window.addEventListener('pointerup',event=>release(event));
-  window.addEventListener('pointercancel',event=>release(event,true));
+  window.addEventListener('pointercancel',event=>{release(event,true);clearDust();});
   drag.addEventListener('lostpointercapture',event=>release(event,true));
-  drag.addEventListener('click',event=>{ if(event.detail===0) sendSignal(); });
+  drag.addEventListener('click',event=>{ if(event.detail===0) {sendSignal();scatter();} });
+  scatterButton.addEventListener('click',scatter);
   drag.addEventListener('keydown',(event) => {
     if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
     event.preventDefault(); returning=false; velocity=0;
@@ -259,23 +393,23 @@
     else {returning=true;start();}
   });
   pauseButton.addEventListener('click',() => {
-    paused=!paused; velocity=0; waves.length=0; pulse=1; mode=targetMode;
+    paused=!paused; velocity=0; waves.length=0; pulse=1; mode=targetMode;resetDust();
     if(paused) stop(); else start();
     updateHint(); draw();
   });
-  reduced.addEventListener('change',() => {stop();velocity=0;waves.length=0;mode=targetMode;pulse=1;updateHint();draw();start();});
+  reduced.addEventListener('change',() => {stop();velocity=0;waves.length=0;mode=targetMode;pulse=1;resetDust();updateHint();draw();start();});
   coarse.addEventListener('change',() => {updateHint();resize();});
-  document.addEventListener('visibilitychange',() => {if(document.hidden) {stop();if(pointer) release({pointerId:pointer.id},true);} else {draw();start();}});
-  window.addEventListener('blur',() => {if(pointer) release({pointerId:pointer.id},true);});
+  document.addEventListener('visibilitychange',() => {if(document.hidden) {stop();resetDust();if(pointer) release({pointerId:pointer.id},true);} else {draw();start();}});
+  window.addEventListener('blur',() => {clearDust();if(pointer) release({pointerId:pointer.id},true);});
   if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{
     visible=entries[0].isIntersecting;
-    if(visible) {draw();start();} else {stop();if(pointer) release({pointerId:pointer.id},true);}
+    if(visible) {draw();start();} else {stop();resetDust();if(pointer) release({pointerId:pointer.id},true);}
   },{rootMargin:'80px'}).observe(scene);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(scene);
   else window.addEventListener('resize',resize,{passive:true});
 
   const fallback = () => {
-    ready=false; stop(); art.classList.remove('is-ready');
+    ready=false; stop(); resetDust();art.classList.remove('is-ready');
     controls.hidden=true; drag.hidden=true; overlay.hidden=true;
     homeLabel.style.opacity='0';
     document.querySelector('.earth-fallback').removeAttribute('aria-hidden');
@@ -283,20 +417,16 @@
   };
   const initialize = (image) => {
     try {
-      gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});
+      gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'});
       ink=overlay.getContext('2d');
       if(!gl||!ink) throw new Error('Canvas unavailable');
-      program=gl.createProgram();
-      gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));
-      gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));
-      gl.linkProgram(program);
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error('Earth program unavailable');
-      gl.useProgram(program);
-      const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      program=linkProgram(vertexSource,fragmentSource);
+      gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+      surfaceBuffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,surfaceBuffer);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
-      const attribute=gl.getAttribLocation(program,'aPosition');
-      gl.enableVertexAttribArray(attribute); gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
-      for(const name of ['uAspect','uYaw','uTilt','uMode','uTime','uPulse']) uniforms[name]=gl.getUniformLocation(program,name);
+      for(const name of ['uAspect','uYaw','uTilt','uMode','uTime','uPulse','uDust']) uniforms[name]=gl.getUniformLocation(program,name);
+      width=Math.max(1,scene.getBoundingClientRect().width);
+      initializeDust();bindSurface();
       texture=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,texture);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
