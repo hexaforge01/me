@@ -1,48 +1,25 @@
 # Ulugbek Umarov — Portfolio
 
-A responsive portfolio built with plain HTML, CSS, and JavaScript. The design combines a dark editorial layout, large typography, an interactive 3D lily sculpture, numbered sections, and a focused SAT Forge project feature.
+A static portfolio for GitHub Pages. No build step or runtime dependencies.
 
-## Files
+## Preview
 
-- `index.html` — profile, project, skills, experience, and contact content
-- `styles.css` — visual design, responsive layout, and motion preferences
-- `script.js` — accessible mobile navigation, section tracking, scroll progress, subtle reveals, and Uzbekistan local time
-- `stars.js` — drifting canvas stars with pointer repulsion, reduced-motion support, and hidden-tab pausing
-- `flower.js` — responsive WebGL flower rendering, pointer tilt, pause control, and motion/visibility handling
-- `bloom.js` — pointer sculpting, click ripples, hold-to-unravel spiral, and drifting pollen driven by the flower's render loop
-- `flower-geometry.js` — off-thread point-cloud geometry adapted from the supplied lily reference
-- `flower-fallback.svg` — static lily artwork shown during loading or without WebGL
-- `favicon.svg` — browser icon
+Run `python3 -m http.server 8000` in this directory, then open `http://localhost:8000`.
 
-## Run locally
+## Interactive Earth
 
-From the repository directory, run:
+`earth.js` renders a shaded Earth with WebGL, geographic land outlines, three projected orbits, and a Bukhara marker. Drag sideways or use the left/right arrow keys to rotate. Click, tap, Enter, or Space sends a signal. Signal view switches the surface to a luminous point grid; Find Bukhara brings Uzbekistan back into view.
 
-```sh
-python3 -m http.server 4173
-```
+Touch gestures keep vertical page scrolling and browser pinch zoom. Rendering pauses off screen or in hidden tabs. Motion can be paused, and reduced-motion preferences remove automatic animation while retaining manual rotation and view controls. A local static Earth image remains visible when JavaScript or WebGL is unavailable.
 
-Open [localhost:4173](http://localhost:4173). No installation or build step is required.
+`earth-land.png` is a 2048×1024 land mask derived from Natural Earth's 1:110m land polygons. `earth-fallback.png` is a shaded orthographic projection made from the same mask. Map data is public domain: [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/), [source geometry](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
 
-## Manual checks
+## Content and interactions
 
-- Check desktop, tablet, and mobile layouts, including narrow screens and landscape orientation.
-- Open the mobile menu with a keyboard. Check Tab and Shift+Tab stay inside it, Escape closes it and returns focus, and choosing a link closes it.
-- Resize between mobile and desktop with the menu both open and closed. Desktop links should remain reachable.
-- Follow each section link and check active navigation, scroll progress, contact links, and the back-to-top link.
-- Enable reduced motion and check that content remains visible and decorative motion stops.
-- Move the mouse near the background stars: they should drift away and gently settle back. Confirm stars remain a static background with reduced motion enabled.
-- Disable JavaScript and check that profile content and section links remain usable.
-- Move the pointer over the lilies: nearby points should bend around it and pollen should swirl in its wake. Click to send a ripple through the sculpture.
-- Hold the primary mouse button over the flower to unravel it into a spiral, then release to reform it. Check the Unravel button produces the same sequence on phones and with the keyboard.
-- Pause and resume the flower; its interaction and pollen should pause too. Unravel should be disabled while paused.
-- Enable reduced motion: the flower should render a still frame and its pause button should be hidden.
-- Disable WebGL or block the worker file: static lily artwork should remain visible and navigation should still work.
-- Scroll the flower out of view or hide the tab: its animation should pause.
-- Check the displayed clock against Uzbekistan time (UTC+5).
+The Interests section covers code and systems, security and Linux, chess and strategy, maths and logic, learning and teaching, and creative web experiments. Native disclosure elements work with touch, keyboard, and JavaScript disabled. General interests were selected from the owner's supplied portfolio and relevant personal chat context; private conversations and identifying details are not embedded in the site.
 
-## Deploy to GitHub Pages
+`script.js` handles accessible mobile navigation, reveal effects, section tracking, and the Uzbekistan clock. `stars.js` supplies the background star field and pointer/tap ripples. Both respect reduced motion and hidden tabs. Contact points to `@ulugbekumarov_1`; SAT Forge remains the featured project.
 
-Keep the files at the repository root. In **Settings → Pages**, select **Deploy from a branch → main → /(root)**.
+## Publish
 
-
+Merge the portfolio update into `main`. GitHub Pages should publish the repository root at `https://hexaforge01.github.io/me/` using the existing Pages configuration.

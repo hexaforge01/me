@@ -16,8 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="stars.js" defer></script>
-  <script src="flower.js" defer></script>
-  <script src="bloom.js" defer></script>
+  <script src="earth.js" defer></script>
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -34,6 +33,7 @@
         <a href="#work" data-section="work">Work <span>02</span></a>
         <a href="#experience" data-section="experience">Journey <span>03</span></a>
         <a href="#skills" data-section="skills">Skills <span>04</span></a>
+        <a href="#interests" data-section="interests">Interests</a>
         <a class="nav-contact" href="#contact" data-section="contact">Let’s talk <span aria-hidden="true">↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
@@ -48,18 +48,21 @@
           <h1 id="hero-title">ULUGBEK<br><span>UMAROV</span><span class="name-period">.</span></h1>
           <div class="hero-statement"><span class="small-cross" aria-hidden="true">✳</span><p>Curiosity into<br><em>practice.</em></p></div>
         </div>
-        <div class="hero-art flower-art">
-          <div class="flower-caption mono"><span>Curiosity in bloom.</span><span>Always growing.</span></div>
-          <div class="flower-scene" role="img" aria-label="Pink lilies in a three-dimensional floral sculpture.">
-            <img class="flower-fallback" src="flower-fallback.svg" alt="" width="600" height="640" aria-hidden="true">
-            <canvas id="flower-canvas" aria-hidden="true"></canvas>
-            <canvas id="flower-pollen" aria-hidden="true"></canvas>
+        <div class="hero-art earth-art">
+          <div class="earth-caption mono"><span>A world of curiosity.</span><span>Based in Uzbekistan</span></div>
+          <div class="earth-scene" role="group" aria-label="Interactive Earth" aria-describedby="earth-hint">
+            <img class="earth-fallback" src="earth-fallback.png" alt="Earth with Asia and Uzbekistan facing forward." width="640" height="640">
+            <canvas id="earth-canvas" aria-hidden="true"></canvas>
+            <canvas id="earth-orbits" aria-hidden="true"></canvas>
+            <button class="earth-drag" type="button" aria-label="Rotate Earth. Drag horizontally or use the left and right arrow keys. Press Enter to send a signal." hidden></button>
+            <span class="earth-home" aria-hidden="true">Bukhara, UZ</span>
           </div>
-          <div class="flower-footer">
-            <p id="flower-hint">A little room to grow.</p>
-            <div class="flower-controls">
-              <button class="flower-bloom" type="button" aria-label="Unravel and reform the flower" hidden><span aria-hidden="true">✳</span> Unravel</button>
-              <button class="flower-toggle" type="button" aria-label="Pause flower animation" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Pause motion</span></button>
+          <div class="earth-footer">
+            <p id="earth-hint">One planet. Endless things to figure out.</p>
+            <div class="earth-controls" hidden>
+              <button class="earth-mode" type="button" aria-pressed="false">Signal view</button>
+              <button class="earth-reset" type="button">Find Bukhara</button>
+              <button class="earth-pause" type="button" aria-pressed="false">Pause motion</button>
             </div>
           </div>
         </div>
@@ -123,6 +126,19 @@
         <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">[ / ]</span><h3>Web development</h3><p>Turning ideas into clear, responsive experiences.</p><ul><li>HTML & CSS</li><li>JavaScript</li><li>Responsive interfaces</li><li>Deployment workflows</li></ul></article>
         <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">&lt; + &gt;</span><h3>Cybersecurity</h3><p>Learning how systems work, and how to protect them.</p><ul><li>Linux fundamentals</li><li>Networking basics</li><li>CTF practice</li><li>Ethical security concepts</li></ul></article>
         <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">{ a }</span><h3>Education & people</h3><p>Making complex material easier to understand.</p><ul><li>IELTS guidance</li><li>Exam strategy</li><li>Lesson planning</li><li>Educational content</li></ul></article>
+      </div>
+    </section>
+    <section class="section interests-section shell" id="interests" aria-labelledby="interests-title">
+      <div class="section-label mono reveal"><span>Beyond the toolkit</span><span>Follow the curiosity</span></div>
+      <div class="section-heading reveal"><h2 class="section-title" id="interests-title">Things I keep<br><em>coming back to.</em></h2><p>Some become projects.<br>Others keep me asking questions.</p></div>
+      <p class="interest-instruction">Open a topic to see what draws me in.</p>
+      <div class="interest-grid">
+        <details class="interest-card reveal" data-interest="code"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m17 14-10 10 10 10m14-20 10 10-10 10M27 8l-6 32"/></svg><span><span class="interest-category">Under the surface</span><strong>Code & systems</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>C++, algorithms, and the small details that make a program work. I’m curious about programming languages themselves, too: how a simple instruction turns into something a machine can run.</p><span class="interest-note">Programming · Language design</span></div></details>
+        <details class="interest-card reveal" data-interest="security"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 12v12c0 9 9 16 16 19 7-3 16-10 16-19V12Z"/><path d="m17 24 5 5 10-12"/></svg><span><span class="interest-category">Ask how. Ask why.</span><strong>Security & Linux</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Understanding what happens behind an interface: networks, Linux, and the assumptions that systems rely on. Learning security is another way of learning to ask better questions.</p><span class="interest-note">Cybersecurity · Ethical exploration</span></div></details>
+        <details class="interest-card reveal" data-interest="chess"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 40h25M15 35h19l-3-11 7-6-6-11-7 5-5-1-9 13 8 2 5-5M25 12l-4 9M30 15h1"/></svg><span><span class="interest-category">Think a move ahead</span><strong>Chess & strategy</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>A small board with a surprising number of possibilities. I’m interested in chess as both a game of decisions and a design challenge: thoughtful bots, flexible boards, and a calmer playing experience.</p><span class="interest-note">Strategy · Game design</span></div></details>
+        <details class="interest-card reveal" data-interest="math"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h34M13 42V7M17 33c10 0 9-22 23-22M23 18h7m-3.5-3.5v7"/></svg><span><span class="interest-category">Find the pattern</span><strong>Maths & logic</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>From calculus to a tricky coding problem, I like breaking an idea into smaller steps. The satisfying part is understanding why a solution works well enough to explain it clearly.</p><span class="interest-note">Problem solving · Clear reasoning</span></div></details>
+        <details class="interest-card reveal" data-interest="learning"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C17 8 11 8 5 10v27c7-2 13-1 19 4 6-5 12-6 19-4V10c-6-2-12-2-19 3Zm0 0v28M11 17l7 2m-7 5 7 2m12-7 7-2m-7 9 7-2"/></svg><span><span class="interest-category">Make it click</span><strong>Learning & teaching</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Good explanations, useful practice, and tools that help a learner take the next step. Teaching English and building SAT Forge keep bringing me back to the same question: how can this be easier to understand?</p><span class="interest-note">Education · Study tools</span></div></details>
+        <details class="interest-card reveal" data-interest="design"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8ZM8 17h32M15 12h1m4 0h1M17 32l7-10 7 10Z"/></svg><span><span class="interest-category">Build a little wonder</span><strong>Creative web</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Websites that respond, move, and invite you to explore. I enjoy trying out visual ideas and small interactions, then making them feel just as good on a phone as they do with a mouse.</p><span class="interest-note">Interactive design · Experiments</span></div></details>
       </div>
     </section>
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
