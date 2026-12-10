@@ -29,6 +29,14 @@
   let ready = false;
   let failed = false;
   let ratio = 1;
+  let interaction = { x: 0, y: 0, hover: 0, windX: 0, windY: 0, unravel: 0, pulses: [] };
+  scene.addEventListener('flower:interaction', event => { interaction = event.detail; });
+  function notifyStatus() {
+    scene.dispatchEvent(new CustomEvent('flower:status', { detail: {
+      ready, paused: userPaused, reduced: motion.matches, mobile: mobile.matches,
+      active: visible && !document.hidden && !failed,
+    } }));
+  }
 
   const stop = () => {
     if (frame !== null) window.cancelAnimationFrame(frame);
@@ -45,6 +53,7 @@
     art.classList.remove('is-ready');
     toggle.hidden = true;
     hint.textContent = 'A little room to grow.';
+    notifyStatus();
   };
 
   try {
@@ -62,13 +71,21 @@
     attribute vec3 aPos, aCol, aVec;
     attribute vec2 aSF;
     uniform mat3 uR;
-    uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair;
+    uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uHover, uUnravel;
+    uniform vec2 uPointer, uWind;
+    uniform vec4 uPulse0, uPulse1, uPulse2, uPulse3;
     varying vec4 vC;
     vec3 flow(vec3 p, float t) {
       return vec3(
         sin(p.y*1.9+t*0.55)+0.6*sin(p.z*3.1+p.x*1.3+t*0.37),
         sin(p.x*2.2+t*0.47+1.7)+0.6*sin(p.z*2.7-t*0.41+p.y*0.9),
         sin(p.x*2.9+p.y*1.1+t*0.43)+0.6*sin(p.y*2.5-t*0.52));
+    }
+    float waveAt(vec2 screen, vec4 pulse) {
+      if (pulse.w < 0.001) return 0.0;
+      float d = length(vec2((screen.x-pulse.x)*uAsp, screen.y-pulse.y));
+      float band = d-pulse.z*0.64;
+      return exp(-band*band*95.0)*exp(-pulse.z*1.65)*pulse.w;
     }
     void main() {
       float s = aSF.x, tip = aSF.y;
@@ -79,11 +96,28 @@
       vec3 hv = aVec*uHair*(0.7+0.5*sin(uT*1.4+s*40.0));
       hv += length(aVec)*0.4*vec3(sin(uT*2.1+s*61.0),cos(uT*1.7+s*47.0),sin(uT*1.3+s*29.0));
       p += tip*hv;
+      if (uUnravel > 0.001) {
+        float phase = s*37.6991118+uT*0.65;
+        float radius = 0.85+fract(s*17.13)*1.0;
+        vec3 spiral = vec3(cos(phase)*radius, sin(phase*0.5+s*3.0)*1.45, sin(phase)*radius*0.68);
+        p = mix(p,spiral,smoothstep(0.0,1.0,uUnravel));
+      }
       vec3 q = uR*p;
       float w = 6.0-q.z;
+      vec2 screen = vec2(q.x*uF/uAsp,(q.y+0.25)*uF)/w;
+      vec2 delta = vec2((screen.x-uPointer.x)*uAsp,screen.y-uPointer.y);
+      vec2 direction = delta/max(0.025,length(delta));
+      float lens = uHover*exp(-dot(delta,delta)*13.0);
+      q.xy += direction*lens*0.36+uWind*lens*0.055;
+      q.z += lens*0.25;
+      float waves = waveAt(screen,uPulse0)+waveAt(screen,uPulse1)+waveAt(screen,uPulse2)+waveAt(screen,uPulse3);
+      q.xy += direction*waves*0.25;
+      q.z += waves*sin(s*18.0+uT*5.0)*0.12;
+      w = 6.0-q.z;
       gl_Position = vec4(q.x*uF/uAsp,(q.y+0.25)*uF,(-q.z*0.15-uBias)*w,w);
-      gl_PointSize = uPs*6.0/w;
-      vC = vec4(aCol,uAlpha*(1.0-0.45*tip));
+      gl_PointSize = uPs*6.0/w*(1.0+uUnravel*0.23+lens*0.12);
+      vec3 color = mix(aCol,vec3(1.0,0.80,0.49),min(0.58,lens*0.23+waves*0.3+uUnravel*0.27));
+      vC = vec4(color,uAlpha*(1.0-0.45*tip));
     }
   `;
   const fragmentSource = 'precision mediump float; varying vec4 vC; void main(){ gl_FragColor=vC; }';
@@ -111,7 +145,7 @@
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Flower program could not link.');
     gl.useProgram(program);
     attributes = Object.fromEntries(['aPos', 'aCol', 'aVec', 'aSF'].map(name => [name, gl.getAttribLocation(program, name)]));
-    uniforms = Object.fromEntries(['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair'].map(name => [name, gl.getUniformLocation(program, name)]));
+    uniforms = Object.fromEntries(['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair', 'uHover', 'uUnravel', 'uPointer', 'uWind', 'uPulse0', 'uPulse1', 'uPulse2', 'uPulse3'].map(name => [name, gl.getUniformLocation(program, name)]));
     buffers = [geometry.points, geometry.connections, geometry.hair].map(data => {
       const buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -162,6 +196,14 @@
     gl.uniform1f(uniforms.uF, Math.min(2.15, 2.15 * aspect));
     gl.uniform1f(uniforms.uPs, Math.max(1.4 * ratio, Math.min(canvas.height, canvas.width * 1.2) / 900 * 2.5));
     gl.uniform1f(uniforms.uHair, 1.0 + 0.45 * Math.sin(time * 0.55));
+    gl.uniform1f(uniforms.uHover, interaction.hover);
+    gl.uniform1f(uniforms.uUnravel, interaction.unravel);
+    gl.uniform2f(uniforms.uPointer, interaction.x, -interaction.y);
+    gl.uniform2f(uniforms.uWind, interaction.windX, -interaction.windY);
+    for (let index = 0; index < 4; index++) {
+      const pulse = interaction.pulses[index];
+      gl.uniform4f(uniforms[`uPulse${index}`], pulse?.x || 0, pulse?.y || 0, pulse?.age || 0, pulse?.strength || 0);
+    }
     gl.disable(gl.BLEND);
     gl.uniform1f(uniforms.uAlpha, 1);
     gl.uniform1f(uniforms.uBias, 0);
@@ -184,12 +226,14 @@
     if (!ready || failed || !visible || document.hidden || motion.matches || userPaused) return;
     // A bounded frame rate leaves room for the existing interactive star field.
     if (!lastTime || now - lastTime >= 1000 / 30) {
-      const delta = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
+      const elapsed = lastTime ? Math.max(0, Math.min(1, (now - lastTime) / 1000)) : 0;
+      const delta = Math.min(.05, elapsed);
       lastTime = now;
-      time += delta;
-      const ease = 1 - Math.exp(-5 * delta);
+      time += elapsed;
+      const ease = 1 - Math.exp(-5 * elapsed);
       pointer.x += (pointer.targetX - pointer.x) * ease;
       pointer.y += (pointer.targetY - pointer.y) * ease;
+      scene.dispatchEvent(new CustomEvent('flower:frame', { detail: { delta, elapsed, time } }));
       draw();
     }
     frame = window.requestAnimationFrame(animate);
@@ -203,8 +247,9 @@
     toggle.setAttribute('aria-pressed', String(userPaused));
     toggleLabel.textContent = userPaused ? 'Play motion' : 'Pause motion';
     hint.textContent = !ready ? 'A little room to grow.' : motion.matches ? 'A moment of stillness.' : userPaused ? 'Motion paused.' : 'Move your pointer to explore.';
-    if (!ready || failed || document.hidden || !visible) return;
+    if (!ready || failed || document.hidden || !visible) { notifyStatus(); return; }
     resize();
+    notifyStatus();
     draw();
     if (!motion.matches && !userPaused) frame = window.requestAnimationFrame(animate);
   };
@@ -232,6 +277,7 @@
     ready = false;
     art.classList.remove('is-ready');
     toggle.hidden = true;
+    notifyStatus();
   });
   canvas.addEventListener('webglcontextrestored', () => {
     if (!geometry) return;
@@ -253,3 +299,4 @@
     worker.postMessage({ quality: mobile.matches ? 0.24 : 0.48 });
   } catch { fallback(); }
 })();
+
