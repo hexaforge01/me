@@ -352,6 +352,8 @@ em { font-style: normal; color: var(--accent); }
 .earth-controls[hidden] { display: none; }
 .earth-controls button { min-height: 46px; padding: 10px 15px; background: #141b18; border: 1px solid #486057; border-radius: 30px; color: #c1d7ce; font-size: .875rem; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
 .earth-controls button[hidden] { display: none; }
+.earth-controls button:disabled { opacity: .45; cursor: default; transform: none; }
+.earth-controls .earth-scatter { color: #171c18; background: var(--accent); border-color: var(--accent); }
 .earth-controls .earth-mode { color: #e5c492; border-color: #806a47; }
 .earth-mode[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .earth-controls button:active { transform: scale(.96); background: #34443c; }
@@ -387,7 +389,8 @@ em { font-style: normal; color: var(--accent); }
 .tags li { font-size: .75rem; }
 .skill-group p { max-width: none; }
 @media (hover: hover) {
-  .earth-controls button:hover { border-color: #b1c7b9; background: #25352b; }
+  .earth-controls button:not(:disabled):hover { border-color: #b1c7b9; background: #25352b; }
+  .earth-controls button.earth-scatter:not(:disabled):hover { background: #efc999; color: #171c18; border-color: #efc999; }
   .earth-mode[aria-pressed="true"]:hover { background: #efc999; color: var(--bg); }
   .interest-card summary:hover strong { color: var(--accent); }
 }

@@ -8,9 +8,9 @@ Run `python3 -m http.server 8000` in this directory, then open `http://localhost
 
 ## Interactive Earth
 
-`earth.js` renders a shaded Earth with WebGL, geographic land outlines, three projected orbits, and a Bukhara marker. Drag sideways or use the left/right arrow keys to rotate. Click, tap, Enter, or Space sends a signal. Signal view switches the surface to a luminous point grid; Find Bukhara brings Uzbekistan back into view.
+`earth.js` renders a shaded Earth with WebGL, geographic land outlines, three projected orbits, and a Bukhara marker. Bringing the cursor near Earth dissolves its surface into thousands of actual 3D particles that scatter and swirl around the pointer. Moving away draws the particles back together and restores the solid globe. On touch devices, touch Earth or use Scatter Earth for the same effect. Drag sideways or use the left/right arrow keys to rotate; Enter or Space also triggers the dust effect. Signal view switches the surface to a luminous point grid; Find Bukhara brings Uzbekistan back into view.
 
-Touch gestures keep vertical page scrolling and browser pinch zoom. Rendering pauses off screen or in hidden tabs. Motion can be paused, and reduced-motion preferences remove automatic animation while retaining manual rotation and view controls. A local static Earth image remains visible when JavaScript or WebGL is unavailable.
+Touch gestures keep vertical page scrolling and browser pinch zoom. Vertical gestures and cancelled pointers release the dust interaction. The GPU updates 26,000 particles on smaller screens or 52,000 on desktop, with no particle simulation on the main thread. Rendering pauses off screen or in hidden tabs. Motion can be paused, and reduced-motion preferences remove automatic animation and disable scattering while retaining manual rotation and view controls. A local static Earth image remains visible when JavaScript or WebGL is unavailable.
 
 `earth-land.png` is a 2048×1024 land mask derived from Natural Earth's 1:110m land polygons. `earth-fallback.png` is a shaded orthographic projection made from the same mask. Map data is public domain: [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/), [source geometry](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
 
