@@ -12,7 +12,7 @@
   if (!context) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const pointer = { x: 0, y: 0, active: false };
+  const pointer = { x: 0, y: 0, active: false, pressed: false };
   const repelRadius = 155;
   let width = 1;
   let height = 1;
@@ -21,6 +21,7 @@
   let resizeTimer = null;
   let previousTime = 0;
   let animationTime = 0;
+  let lastRelease = -Infinity;
   const waves = [];
   const trail = [];
 
@@ -59,7 +60,7 @@
     const count = width <= 760 ? 130 : Math.min(380, Math.max(230, Math.round(width * height / 4200)));
     stars = Array.from({ length: count }, (_, index) => stars[index] || createStar());
     resetOffsets();
-    pointer.active = false;
+    pointer.active = false;pointer.pressed=false;
   };
 
   const paint = (delta, animate, elapsed = delta) => {
@@ -95,14 +96,21 @@
           const dx = star.nx * width + star.offsetX - pointer.x;
           const dy = star.ny * height + star.offsetY - pointer.y;
           const distance = Math.hypot(dx, dy);
-          if (distance < repelRadius) {
-            const falloff = 1 - distance / repelRadius;
-            const force = 1050 * falloff * falloff;
+          const radius=pointer.pressed?260:repelRadius;
+          if (distance < radius) {
+            const falloff = 1 - distance / radius;
+            const force = (pointer.pressed?2700:1050) * falloff * falloff;
             // At the exact center, a fixed angle prevents an undefined direction.
             const directionX = distance > 0.1 ? dx / distance : Math.cos(star.phase);
             const directionY = distance > 0.1 ? dy / distance : Math.sin(star.phase);
-            forceX += directionX * force;
-            forceY += directionY * force;
+            if(pointer.pressed){
+              const radial=distance<35?.5:-1;
+              forceX+=(directionX*radial-directionY*.85)*force;
+              forceY+=(directionY*radial+directionX*.85)*force;
+            }else{
+              forceX += directionX * force;
+              forceY += directionY * force;
+            }
           }
         }
         for (const wave of waves) {
@@ -150,7 +158,7 @@
 
   const synchronize = () => {
     stop();
-    if (document.hidden || motion.matches) { waves.length = 0; trail.length = 0; }
+    if (document.hidden || motion.matches) { waves.length = 0; trail.length = 0;pointer.pressed=false; }
     if (document.hidden) return;
     if (motion.matches) {
       pointer.active = false;
@@ -174,23 +182,27 @@
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     pointer.active = true;
-    const last = trail[trail.length-1];
-    if (!last || Math.hypot(last.x-pointer.x,last.y-pointer.y) > 5) {
-      if (trail.length >= 30) trail.shift();
-      trail.push({x:pointer.x,y:pointer.y,life:.65});
-    }
   }, { passive: true });
+  window.addEventListener('pointerdown',event=>{
+    if(motion.matches||document.hidden||event.pointerType!=='mouse'||event.button!==0||!event.isPrimary||event.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+    pointer.x=event.clientX;pointer.y=event.clientY;pointer.active=true;pointer.pressed=true;
+  },{passive:true});
+  window.addEventListener('pointerup',()=>{
+    if(pointer.pressed&&!motion.matches){if(waves.length>=3)waves.shift();waves.push({x:pointer.x,y:pointer.y,age:0});lastRelease=performance.now();}
+    pointer.pressed=false;
+  },{passive:true});
+  window.addEventListener('pointercancel',()=>{pointer.pressed=false;pointer.active=false;},{passive:true});
   window.addEventListener('click', event => {
-    if (motion.matches || document.hidden || event.button !== 0 || event.target?.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) return;
+    if (motion.matches || document.hidden || performance.now()-lastRelease<100 || event.button !== 0 || event.target?.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) return;
     if (waves.length >= 3) waves.shift();
     waves.push({x:event.clientX,y:event.clientY,age:0});
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { pointer.active = false; });
-  window.addEventListener('blur', () => { pointer.active = false; });
+  document.documentElement.addEventListener('pointerleave', () => { pointer.active = false;pointer.pressed=false; });
+  window.addEventListener('blur', () => { pointer.active = false;pointer.pressed=false; });
   window.addEventListener('resize', scheduleResize, { passive: true });
   window.addEventListener('orientationchange', scheduleResize, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    pointer.active = false;
+    pointer.active = false;pointer.pressed=false;
     synchronize();
   });
   motion.addEventListener('change', synchronize);

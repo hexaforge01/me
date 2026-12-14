@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ulugbek Umarov — freelance websites, Telegram bots, API integrations, and automation. Cybersecurity student, educator, and SAT Forge founder in Uzbekistan.">
   <meta name="theme-color" content="#102c58">
-  <meta property="og:title" content="Ulugbek Umarov — Curiosity into practice">
+  <meta property="og:title" content="Ulugbek Umarov — Developer">
   <meta property="og:description" content="Need a website or a Telegram bot? Explore Ulugbek Umarov’s projects and freelance services, and discuss your idea on Telegram.">
   <meta property="og:type" content="website">
-  <title>Ulugbek Umarov — Curiosity into practice</title>
+  <title>Ulugbek Umarov — Developer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +19,12 @@
   <script src="stars.js" defer></script>
   <script src="earth.js" defer></script>
   <script src="services.js" defer></script>
+  <script src="cursor.js" defer></script>
 </head>
 <body>
   <div class="cosmos-backdrop" aria-hidden="true"></div>
   <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
@@ -50,50 +52,46 @@
         <div class="hero-copy">
           <p class="eyebrow">Cybersecurity · Education · Web</p>
           <h1 id="hero-title">ULUGBEK<br><span>UMAROV</span><span class="name-period">.</span></h1>
-          <div class="hero-statement"><span class="small-cross" aria-hidden="true">✳</span><p>Curiosity into<br><em>practice.</em></p></div>
+          <div class="hero-statement"><span class="small-cross" aria-hidden="true">✳</span><p>Web developer.<br><em>Cybersecurity student.</em></p></div>
         </div>
         <div class="hero-art earth-art">
-          <div class="earth-scene" role="group" aria-label="Interactive Earth" aria-describedby="earth-hint">
+          <div class="earth-scene" role="group" aria-label="Interactive Earth">
             <img class="earth-fallback" src="earth-fallback.png" alt="Earth with Asia and Uzbekistan facing forward." width="640" height="640">
             <canvas id="earth-canvas" aria-hidden="true"></canvas>
             <canvas id="earth-orbits" aria-hidden="true"></canvas>
             <button class="earth-drag" type="button" aria-label="Rotate Earth. Drag horizontally or use the left and right arrow keys. Press Enter to send a signal." hidden></button>
           </div>
-          <p id="earth-hint" class="earth-note">Move close. Watch it scatter.</p>
         </div>
       </div>
       <div class="hero-bottom">
-        <p>Websites. Telegram bots.<br class="desktop-break"> Useful things for people.</p>
-        <a class="round-link" href="#work"><span>Explore my work</span><span class="round-arrow" aria-hidden="true">↘</span></a>
+        <p>I build websites and Telegram bots.</p>
+        <a class="round-link" href="#work"><span>See my projects</span><span class="round-arrow" aria-hidden="true">↘</span></a>
       </div>
     </section>
     <div class="discipline-strip" aria-hidden="true"><div class="shell"><span>SECURITY</span><i>✳</i><span>EDUCATION</span><i>✳</i><span>DEVELOPMENT</span><i>✳</i><span>COMMUNITY</span><i>✳</i></div></div>
     <section class="section shell" id="about" aria-labelledby="about-title">
-      <div class="section-label mono reveal"><span><b>01</b> / The person</span><span>Behind the screen</span></div>
       <div class="about-layout">
-        <h2 class="section-title reveal" id="about-title">A learner.<br>A teacher.<br><em>A builder.</em></h2>
+        <h2 class="section-title reveal" id="about-title">About me.</h2>
         <div class="about-copy reveal">
-          <p class="lead">The best way to understand<br class="desktop-break"> something? Make it useful.</p>
-          <p>I’m a freelance developer, cybersecurity student, and educator based in Bukhara, Uzbekistan.</p>
-          <p>I build tools for learners, teach English, and explore how systems work beneath the surface.</p>
+          <p>I’m Ulugbek, a freelance developer from Bukhara, Uzbekistan.</p>
+          <p>I study cybersecurity, teach English, and run SAT Forge.</p>
           <dl class="profile-details"><div><dt>Based in</dt><dd>Bukhara, Uzbekistan</dd></div><div><dt>Focused on</dt><dd>Cybersecurity & educational tools</dd></div><div><dt>Languages</dt><dd>Uzbek · English · Russian</dd></div></dl>
         </div>
       </div>
       <div class="credentials reveal" aria-label="Academic highlights">
         <div class="credential"><span class="mono">SAT / Total score</span><strong>1380<span>/1600</span></strong><p>790 in Mathematics</p></div>
-        <div class="credential"><span class="mono">IELTS / Overall band</span><strong>7.0<span>/9</span></strong><p>A foundation for teaching</p></div>
-        <div class="credential credential-note"><span class="mono">The approach</span><p>Learn deeply.<br>Explain clearly.<br><em>Build with purpose.</em></p></div>
+        <div class="credential"><span class="mono">IELTS / Overall band</span><strong>7.0<span>/9</span></strong><p>English</p></div>
+        
       </div>
     </section>
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="shell">
-        <div class="section-label mono reveal"><span><b>02</b> / Selected work</span><span>From an idea to a tool</span></div>
-        <div class="section-heading reveal"><h2 class="section-title" id="work-title">Built for<br><em>the next step.</em></h2><p>Practical tools shaped by<br>the experience of learning.</p></div>
+        <div class="section-heading reveal"><h2 class="section-title" id="work-title">Projects.</h2></div>
         <article class="featured-project reveal">
           <a class="project-stage" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer" aria-label="Visit SAT Forge (opens in a new tab)">
             <div class="stage-top mono"><span><i class="status-dot" aria-hidden="true"></i> Featured project</span><span>01 / SAT Forge</span></div>
             <div class="forge-art" aria-hidden="true"><span class="forge-star">✳</span><span>SAT<span class="forge-outline">FORGE</span></span></div>
-            <div class="stage-bottom"><span class="mono">Practice with purpose.</span><span class="project-open" aria-hidden="true">↗</span></div>
+            <div class="stage-bottom"><span class="mono">SAT preparation</span><span class="project-open" aria-hidden="true">↗</span></div>
           </a>
           <div class="project-description">
             <div><p class="eyebrow">Founder / Education platform</p><h3>SAT Forge<span aria-hidden="true">↗</span></h3></div>
@@ -104,29 +102,28 @@
     </section>
     <section class="section services-section" id="services" aria-labelledby="services-title">
       <div class="shell">
-        <div class="section-label mono reveal"><span>Freelance services</span><span>Made for your next idea</span></div>
-        <div class="section-heading reveal"><h2 class="section-title" id="services-title">Don’t just imagine it.<br><em>Play with it.</em></h2><p>Pick your services.<br>Bring the preview to life.</p></div>
+        <div class="section-heading reveal"><h2 class="section-title" id="services-title">Freelance work.</h2></div>
         <div class="playground reveal">
-          <div class="playground-toolbar"><label for="project-idea">Your idea<input id="project-idea" type="text" maxlength="90" placeholder="A booking bot for my shop" autocomplete="off"></label><span class="demo-label">Interactive concept</span></div>
+          <div class="playground-toolbar"><label for="project-idea">Your idea<input id="project-idea" type="text" maxlength="90" placeholder="A booking bot for my shop" autocomplete="off"></label><span class="demo-label">Demo</span></div>
           <div class="project-scene" aria-label="Interactive project preview">
             <svg class="project-wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="wire wire-web" d="M220 240 Q400 190 500 300"/><path class="wire wire-bot" d="M500 300 Q650 440 800 370"/></svg>
             <div class="demo-browser">
               <div class="demo-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your-idea.web</span><span class="preview-status" aria-hidden="true"></span></div>
-              <div class="demo-web-content"><span class="demo-kicker">Made for you</span><h3 id="demo-site-title">Your next<br>big thing.</h3><div class="demo-site-lines" aria-hidden="true"><i></i><i></i></div><button type="button" class="demo-try">Try it <span aria-hidden="true">✦</span></button><div class="demo-site-tiles" aria-hidden="true"><i></i><i></i><i></i></div></div>
+              <div class="demo-web-content"><span class="demo-kicker">Website preview</span><h3 id="demo-site-title">Your website</h3><div class="demo-site-lines" aria-hidden="true"><i></i><i></i></div><button type="button" class="demo-try">Try it <span aria-hidden="true">✦</span></button><div class="demo-site-tiles" aria-hidden="true"><i></i><i></i><i></i></div></div>
             </div>
             <button type="button" class="idea-core" aria-label="Run your project demo. You can also drag this glowing core."><span class="core-light" aria-hidden="true"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 8 13 8-13 8Z"/></svg></button>
-            <div class="demo-telegram"><div class="demo-chat-header"><span class="bot-avatar" aria-hidden="true">✦</span><span>Your bot<small>Telegram preview</small></span><i aria-hidden="true"></i></div><div class="demo-messages"><p class="chat-bubble chat-in">Hey! Let’s make something useful.</p><p class="chat-bubble chat-out" id="demo-chat-reply">I have an idea.</p></div><button type="button" class="demo-start">Send /start <span aria-hidden="true">↗</span></button></div>
+            <div class="demo-telegram"><div class="demo-chat-header"><span class="bot-avatar" aria-hidden="true">✦</span><span>Your bot<small>Telegram preview</small></span><i aria-hidden="true"></i></div><div class="demo-messages"><p class="chat-bubble chat-in">Hi. How can I help?</p><p class="chat-bubble chat-out" id="demo-chat-reply">/start</p></div><button type="button" class="demo-start">Send /start <span aria-hidden="true">↗</span></button></div>
             <div class="demo-modules" aria-hidden="true"><span data-module="api">{ API }</span><span data-module="automation">Automation</span><span data-module="fixes">Bug fix</span></div>
           </div>
           <div class="service-switches" role="group" aria-label="Choose services for your project">
             <button type="button" data-service="website" aria-pressed="true">Websites</button><button type="button" data-service="bot" aria-pressed="true">Telegram bots</button><button type="button" data-service="landing" aria-pressed="false">Landing pages</button><button type="button" data-service="redesign" aria-pressed="false">Redesign</button><button type="button" data-service="api" aria-pressed="false">API integrations</button><button type="button" data-service="automation" aria-pressed="false">Automation</button><button type="button" data-service="fixes" aria-pressed="false">Bug fixes</button>
           </div>
-          <div class="project-console"><p class="demo-feedback" role="status" aria-live="polite">Tap the glowing core to run your idea.</p><div class="brief-actions"><button class="copy-brief" type="button">Copy brief</button><a class="contact-button service-cta" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Let’s build it <span aria-hidden="true">↗</span></a></div></div>
+          <div class="project-console"><p class="demo-feedback" role="status" aria-live="polite"></p><div class="brief-actions"><button class="copy-brief" type="button">Copy brief</button><a class="contact-button service-cta" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message me <span aria-hidden="true">↗</span></a></div></div>
           <noscript><p class="builder-fallback">Websites, Telegram bots, landing pages, redesigns, API integrations, automation, and bug fixes. <a href="https://t.me/ulugbekumarov_1">Discuss your project on Telegram.</a></p></noscript>
         </div>
-        <p class="service-terms reveal">Fair pricing. Clear communication. Support after delivery. Quotes depend on scope.</p>
+        <p class="service-terms reveal">Pricing depends on the project. Support after delivery.</p>
         <div class="service-examples reveal">
-          <h3>A few things I’ve built</h3>
+          <h3>More projects</h3>
           <ul class="service-projects" aria-label="Freelance project examples">
             <li><a class="service-project-name" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">SAT Forge <span aria-hidden="true">↗</span></a><p>Digital SAT practice platform</p></li>
             <li><h4 class="service-project-name">ChessForge</h4><p>Online chess game</p></li>
@@ -136,49 +133,43 @@
       </div>
     </section>
     <section class="section shell" id="experience" aria-labelledby="experience-title">
-      <div class="section-label mono reveal"><span><b>03</b> / The journey</span><span>Learning goes both ways</span></div>
       <div class="journey-layout">
-        <div class="journey-intro reveal"><h2 class="section-title" id="experience-title">Different paths.<br><em>Shared purpose.</em></h2><p>Helping people understand, practice,<br>and make meaningful progress.</p><span class="journey-asterisk" aria-hidden="true">✳</span></div>
+        <div class="journey-intro reveal"><h2 class="section-title" id="experience-title">Experience.</h2><span class="journey-asterisk" aria-hidden="true">✳</span></div>
         <div class="timeline">
-          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Now / Building</span><span>01</span></div><h3>Founder, SAT Forge</h3><p>Building a Digital SAT practice platform and a learning community through the @sat_forge Telegram channel.</p><span class="timeline-tag">Product & community</span></article>
-          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Experience / Teaching</span><span>02</span></div><h3>IELTS educator</h3><p>Helping learners develop English skills, exam strategy, and confidence through clear explanations and structured practice.</p><span class="timeline-tag">Education & communication</span></article>
-          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Ongoing / Learning</span><span>03</span></div><h3>Cybersecurity student</h3><p>Developing foundations in programming, Linux, networking, web security, and ethical hacking.</p><span class="timeline-tag">Security & problem solving</span></article>
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Now / Building</span><span>01</span></div><h3>Founder, SAT Forge</h3><p>Building SAT practice tools and running the @sat_forge community.</p><span class="timeline-tag">Product & community</span></article>
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Experience / Teaching</span><span>02</span></div><h3>IELTS educator</h3><p>Teaching English and helping students prepare for IELTS.</p><span class="timeline-tag">Education & communication</span></article>
+          <article class="timeline-row reveal"><div class="timeline-meta mono"><span>Ongoing / Learning</span><span>03</span></div><h3>Cybersecurity student</h3><p>Studying programming, Linux, networking, and web security.</p><span class="timeline-tag">Security & problem solving</span></article>
         </div>
       </div>
     </section>
     <section class="section shell" id="skills" aria-labelledby="skills-title">
-      <div class="section-label mono reveal"><span><b>04</b> / The toolkit</span><span>Always expanding</span></div>
-      <div class="section-heading reveal"><h2 class="section-title" id="skills-title">What I bring<br><em>to the table.</em></h2><p>A mix of technical curiosity<br>and a teacher’s perspective.</p></div>
+      <div class="section-heading reveal"><h2 class="section-title" id="skills-title">Skills.</h2></div>
       <div class="skill-grid">
-        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">[ / ]</span><h3>Web development</h3><p>Turning ideas into clear, responsive experiences.</p><ul><li>HTML & CSS</li><li>JavaScript</li><li>Responsive interfaces</li><li>Deployment workflows</li></ul></article>
-        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">&lt; + &gt;</span><h3>Cybersecurity</h3><p>Learning how systems work, and how to protect them.</p><ul><li>Linux fundamentals</li><li>Networking basics</li><li>CTF practice</li><li>Ethical security concepts</li></ul></article>
-        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">{ a }</span><h3>Education & people</h3><p>Making complex material easier to understand.</p><ul><li>IELTS guidance</li><li>Exam strategy</li><li>Lesson planning</li><li>Educational content</li></ul></article>
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">[ / ]</span><h3>Web development</h3><p>Websites and responsive interfaces.</p><ul><li>HTML & CSS</li><li>JavaScript</li><li>Responsive interfaces</li><li>Deployment workflows</li></ul></article>
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">&lt; + &gt;</span><h3>Cybersecurity</h3><p>Linux, networking, and web security.</p><ul><li>Linux fundamentals</li><li>Networking basics</li><li>CTF practice</li><li>Ethical security concepts</li></ul></article>
+        <article class="skill-group reveal"><span class="skill-icon" aria-hidden="true">{ a }</span><h3>Education & people</h3><p>English teaching and exam preparation.</p><ul><li>IELTS guidance</li><li>Exam strategy</li><li>Lesson planning</li><li>Educational content</li></ul></article>
       </div>
     </section>
     <section class="section interests-section shell" id="interests" aria-labelledby="interests-title">
-      <div class="section-label mono reveal"><span>Beyond the toolkit</span><span>Follow the curiosity</span></div>
-      <div class="section-heading reveal"><h2 class="section-title" id="interests-title">Things I keep<br><em>coming back to.</em></h2><p>Some become projects.<br>Others keep me asking questions.</p></div>
-      <p class="interest-instruction">Open a topic to see what draws me in.</p>
+      <div class="section-heading reveal"><h2 class="section-title" id="interests-title">Interests.</h2></div>
       <div class="interest-grid">
-        <details class="interest-card reveal" data-interest="code"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m17 14-10 10 10 10m14-20 10 10-10 10M27 8l-6 32"/></svg><span><span class="interest-category">Under the surface</span><strong>Code & systems</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>C++, algorithms, and the small details that make a program work. I’m curious about programming languages themselves, too: how a simple instruction turns into something a machine can run.</p><span class="interest-note">Programming · Language design</span></div></details>
-        <details class="interest-card reveal" data-interest="security"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 12v12c0 9 9 16 16 19 7-3 16-10 16-19V12Z"/><path d="m17 24 5 5 10-12"/></svg><span><span class="interest-category">Ask how. Ask why.</span><strong>Security & Linux</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Understanding what happens behind an interface: networks, Linux, and the assumptions that systems rely on. Learning security is another way of learning to ask better questions.</p><span class="interest-note">Cybersecurity · Ethical exploration</span></div></details>
-        <details class="interest-card reveal" data-interest="chess"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 40h25M15 35h19l-3-11 7-6-6-11-7 5-5-1-9 13 8 2 5-5M25 12l-4 9M30 15h1"/></svg><span><span class="interest-category">Think a move ahead</span><strong>Chess & strategy</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>A small board with a surprising number of possibilities. I’m interested in chess as both a game of decisions and a design challenge: thoughtful bots, flexible boards, and a calmer playing experience.</p><span class="interest-note">Strategy · Game design</span></div></details>
-        <details class="interest-card reveal" data-interest="math"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h34M13 42V7M17 33c10 0 9-22 23-22M23 18h7m-3.5-3.5v7"/></svg><span><span class="interest-category">Find the pattern</span><strong>Maths & logic</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>From calculus to a tricky coding problem, I like breaking an idea into smaller steps. The satisfying part is understanding why a solution works well enough to explain it clearly.</p><span class="interest-note">Problem solving · Clear reasoning</span></div></details>
-        <details class="interest-card reveal" data-interest="learning"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C17 8 11 8 5 10v27c7-2 13-1 19 4 6-5 12-6 19-4V10c-6-2-12-2-19 3Zm0 0v28M11 17l7 2m-7 5 7 2m12-7 7-2m-7 9 7-2"/></svg><span><span class="interest-category">Make it click</span><strong>Learning & teaching</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Good explanations, useful practice, and tools that help a learner take the next step. Teaching English and building SAT Forge keep bringing me back to the same question: how can this be easier to understand?</p><span class="interest-note">Education · Study tools</span></div></details>
-        <details class="interest-card reveal" data-interest="design"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8ZM8 17h32M15 12h1m4 0h1M17 32l7-10 7 10Z"/></svg><span><span class="interest-category">Build a little wonder</span><strong>Creative web</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Websites that respond, move, and invite you to explore. I enjoy trying out visual ideas and small interactions, then making them feel just as good on a phone as they do with a mouse.</p><span class="interest-note">Interactive design · Experiments</span></div></details>
+        <details class="interest-card reveal" data-interest="code"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m17 14-10 10 10 10m14-20 10 10-10 10M27 8l-6 32"/></svg><span><strong>Code & systems</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>I’m learning C++ and experimenting with programming language design.</p></div></details>
+        <details class="interest-card reveal" data-interest="security"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 12v12c0 9 9 16 16 19 7-3 16-10 16-19V12Z"/><path d="m17 24 5 5 10-12"/></svg><span><strong>Security & Linux</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Linux, networking, and web security.</p></div></details>
+        <details class="interest-card reveal" data-interest="chess"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 40h25M15 35h19l-3-11 7-6-6-11-7 5-5-1-9 13 8 2 5-5M25 12l-4 9M30 15h1"/></svg><span><strong>Chess & strategy</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Chess, bot opponents, and building an online board.</p></div></details>
+        <details class="interest-card reveal" data-interest="math"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h34M13 42V7M17 33c10 0 9-22 23-22M23 18h7m-3.5-3.5v7"/></svg><span><strong>Maths & logic</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Calculus, algorithms, and coding problems.</p></div></details>
+        <details class="interest-card reveal" data-interest="learning"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C17 8 11 8 5 10v27c7-2 13-1 19 4 6-5 12-6 19-4V10c-6-2-12-2-19 3Zm0 0v28M11 17l7 2m-7 5 7 2m12-7 7-2m-7 9 7-2"/></svg><span><strong>Learning & teaching</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Teaching English and building SAT practice tools.</p></div></details>
+        <details class="interest-card reveal" data-interest="design"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8ZM8 17h32M15 12h1m4 0h1M17 32l7-10 7 10Z"/></svg><span><strong>Creative web</strong></span><span class="interest-plus" aria-hidden="true"></span></summary><div class="interest-detail"><p>Trying different layouts, animations, and web experiments.</p></div></details>
       </div>
     </section>
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="shell">
-        <div class="section-label mono reveal"><span><b>05</b> / A conversation</span><span>Bukhara, UZ · <time id="local-time" aria-label="Current time in Uzbekistan">UTC+5</time></span></div>
-        <p class="contact-intro reveal">A project, an idea, or a useful opportunity?</p>
-        <h2 class="contact-title reveal" id="contact-title">LET’S MAKE<br><em>IT MATTER.</em><span aria-hidden="true">↗</span></h2>
-        <div class="contact-bottom reveal"><a class="contact-button" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message @ulugbekumarov_1 <span aria-hidden="true">↗</span></a><p>Good things often start<br>with a simple hello.</p></div>
+        <h2 class="contact-title reveal" id="contact-title">Got a<br><em>project?</em><span aria-hidden="true">↗</span></h2>
+        <div class="contact-bottom reveal"><a class="contact-button" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message @ulugbekumarov_1 <span aria-hidden="true">↗</span></a></div>
         <div class="social-links mono"><a href="https://github.com/hexaforge01" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><a href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">SAT Forge <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer shell mono"><span>© <span id="year">2026</span> Ulugbek Umarov</span><span>Made with curiosity & intention.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <footer class="site-footer shell mono"><span>© <span id="year">2026</span> Ulugbek Umarov</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
 

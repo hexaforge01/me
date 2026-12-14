@@ -28,26 +28,26 @@
     browser.classList.toggle('is-dim',!hasWeb());
     telegram.classList.toggle('is-dim',!selected.has('bot'));
     playground.querySelectorAll('[data-module]').forEach(item=>item.classList.toggle('is-active',selected.has(item.dataset.module)));
-    title.textContent=input.value.trim()||'Your next big thing.';
-    reply.textContent=selected.has('bot')?'I have an idea.':'Add a Telegram bot?';
-    feedback.textContent=selected.size?'Tap the glowing core to run your idea.':'Choose a service to start.';
+    title.textContent=input.value.trim()||'Your website';
+    reply.textContent=selected.has('bot')?'/start':'Bot not selected';
+    feedback.textContent=selected.size?'':'Select a service.';
     core.disabled=!selected.size;copy.disabled=!selected.size;
   };
   const run=()=>{
     if(!selected.size) return;
     stop();
     const steps=[];
-    if(hasWeb()) steps.push(['Your website comes to life.',browser]);
-    if(selected.has('bot')) steps.push(['Your bot picks up the conversation.',telegram]);
-    if(selected.has('api')) steps.push(['Your tools share the right data.',null]);
-    if(selected.has('automation')) steps.push(['The repetitive task takes care of itself.',null]);
-    if(selected.has('fixes')) steps.push(['The issue is resolved.',browser]);
+    if(hasWeb()) steps.push(['Website loaded.',browser]);
+    if(selected.has('bot')) steps.push(['Message received.',telegram]);
+    if(selected.has('api')) steps.push(['API connected.',null]);
+    if(selected.has('automation')) steps.push(['Task completed.',null]);
+    if(selected.has('fixes')) steps.push(['Fix applied.',browser]);
     const current=++generation;
     const finish=()=>{
       if(current!==generation) return;
       playground.classList.remove('is-running');
-      reply.textContent='Your idea, connected.';
-      feedback.textContent='That’s the concept. Let’s make it real.';
+      reply.textContent='Request received.';
+      feedback.textContent='Demo complete.';
     };
     if(motion.matches) {finish();return;}
     playground.classList.add('is-running');
@@ -56,7 +56,7 @@
         if(current!==generation) return;
         browser.classList.remove('is-active');telegram.classList.remove('is-active');
         pane?.classList.add('is-active');feedback.textContent=text;
-        if(pane===telegram) reply.textContent=input.value.trim()||'Let’s build something useful.';
+        if(pane===telegram) reply.textContent=input.value.trim()||'I’d like to book.';
       };
       if(i===0) execute();else timers.push(setTimeout(execute,i*850));
     });
@@ -113,11 +113,11 @@
     try{
       if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(brief);
-      feedback.textContent='Brief copied. Paste it into our Telegram chat.';
+      feedback.textContent='Copied.';
     }catch{
       let field=playground.querySelector('.manual-brief');
       if(!field){field=document.createElement('textarea');field.className='manual-brief';field.setAttribute('aria-label','Your project brief. Select and copy this text.');playground.querySelector('.project-console').after(field);}
-      field.value=brief;field.focus();field.select();feedback.textContent='Your brief is below. Select and copy it.';
+      field.value=brief;field.focus();field.select();feedback.textContent='Select and copy your brief.';
     }
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(drag)release({pointerId:drag.id},true);}});

@@ -7,7 +7,6 @@
   const overlay = document.getElementById('earth-orbits');
   const drag = document.querySelector('.earth-drag');
   if (!art || !scene || !canvas || !overlay || !drag) return;
-  const hint = document.getElementById('earth-hint');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
   const TAU = Math.PI * 2;
@@ -36,7 +35,7 @@
     uniform float uAspect, uYaw, uTilt, uMode, uTime, uPulse, uDust;
     const float PI = 3.14159265;
     void main() {
-      vec2 p = (vUV - 0.5) * vec2(uAspect, 1.0) * 2.0 / 0.71;
+      vec2 p = (vUV - 0.5) * vec2(uAspect, 1.0) * 2.0 / 0.9;
       float r = length(p);
       if (r > 1.0) {
         float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24 * (1.0-uDust*.85);
@@ -99,7 +98,7 @@
       vec3 displaced=p+vec3(direction*burst+tangent*uDust*local*.32,0.0)+wander*uDust*(.14+local*.22);
       displaced.z+=uDust*local*sin(angle)*.4;
       float depth=1.0/(1.0-displaced.z*.12*uDust);
-      gl_Position=vec4(displaced.xy*depth*vec2(.71/uAspect,.71),0.0,1.0);
+      gl_Position=vec4(displaced.xy*depth*vec2(.9/uAspect,.9),0.0,1.0);
       gl_PointSize=(1.05+aSeed*.95+local*uDust*.75)*uPixelRatio;
       vAlpha=smoothstep(-.12,.14,p.z)*smoothstep(0.015,.3,uDust)*(.6+aSeed*.4);
       vHeat=local*uDust;
@@ -171,7 +170,7 @@
   const trackDust = (event) => {
     if(!ready||paused||reduced.matches||!visible||document.hidden) return;
     if(event.pointerType==='touch' && (!pointer || pointer.axis==='vertical')) return;
-    const box=scene.getBoundingClientRect(), radius=height*.355;
+    const box=scene.getBoundingClientRect(), radius=height*.45;
     dust.x=(event.clientX-box.left-width/2)/radius;
     dust.y=(height/2-(event.clientY-box.top))/radius;
     const distance=Math.hypot(dust.x,dust.y);
@@ -188,13 +187,13 @@
     const z = Math.sin(yaw)*point[0]+Math.cos(yaw)*point[2];
     const y = Math.cos(tilt)*point[1]-Math.sin(tilt)*z;
     const depth = Math.sin(tilt)*point[1]+Math.cos(tilt)*z;
-    const radius = height*.355;
+    const radius = height*.45;
     return { x: width/2+x*radius, y: height/2-y*radius, z: depth };
   };
 
   const paintOrbits = () => {
     ink.clearRect(0, 0, width, height);
-    const radius = height*.355;
+    const radius = height*.45;
     // Three inclined orbits wrap around the globe; the back halves are occluded.
     for (let ring=0; ring<3; ring++) {
       const angle = ring*1.05+.35;
@@ -296,7 +295,6 @@
 
   const updateHint = () => {
     const manualOnly = reduced.matches || paused;
-    hint.textContent = ready ? (manualOnly ? 'Drag to orbit.' : (coarse.matches?'Touch to scatter. Swipe to orbit.':'Move close. Watch it scatter.')) : '';
     drag.setAttribute('aria-label', 'Interactive Earth. Drag horizontally or use left and right arrow keys to rotate.' + (manualOnly ? '' : ' Move the cursor nearby or press Enter to scatter Earth into dust.'));
   };
   const sendSignal = (x=.5,y=.5) => {
