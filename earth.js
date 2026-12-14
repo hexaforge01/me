@@ -38,7 +38,7 @@
     void main() {
       vec2 p = (vUV - 0.5) * vec2(uAspect, 1.0) * 2.0 / 0.9;
       float r = length(p);
-      float brush = 1.0-smoothstep(uRadius*.3,uRadius,length(p-uCursor));
+      float brush = 1.0-smoothstep(uRadius*.42,uRadius,length(p-uCursor));
       if (r > 1.0) {
         float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24 * (1.0-uDust*brush*.5);
         if (r > 1.35) discard;
@@ -91,25 +91,28 @@
       vLight=max(0.0,dot(p,normalize(vec3(-0.55,0.55,0.9))));
       vec2 delta=p.xy-uCursor;
       float distanceToCursor=length(delta);
-      float local=1.0-smoothstep(uRadius*.3,uRadius,distanceToCursor);
+      float local=1.0-smoothstep(uRadius*.42,uRadius,distanceToCursor);
       float amount=uDust*local*smoothstep(-.02,.12,p.z);
-      vAlpha=smoothstep(.005,.2,amount)*(.65+aSeed*.35);
+      vAlpha=smoothstep(.005,.18,amount)*(.72+aSeed*.28);
       vHeat=amount;
       if(amount<.001){gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize=1.0;return;}
       float angle=aSeed*PI*2.0;
+      float flight=fract(uTime*.6+aSeed*3.7);
+      float envelope=smoothstep(0.0,.14,flight)*(1.0-smoothstep(.78,1.0,flight));
+      vAlpha*=.25+.75*envelope;
       vec2 direction=normalize(delta+vec2(cos(angle),sin(angle))*.075+vec2(.001));
       vec2 tangent=vec2(-direction.y,direction.x);
-      float burst=amount*(.015+aSeed*.035);
+      float burst=amount*(.08+aSeed*.20)*mix(.45,1.3,flight);
       vec3 wander=vec3(sin(angle*3.0+uTime*.75),cos(angle*4.0-uTime*.65),sin(angle*2.0+uTime*.5));
-      vec3 displaced=p+vec3(direction*burst+tangent*amount*.025,0.0)+wander*amount*.018;
-      displaced.z+=amount*sin(angle)*.04;
-      float depth=1.0/(1.0-displaced.z*.025*amount);
+      vec3 displaced=p+vec3(direction*burst+tangent*amount*.12,0.0)+wander*amount*.065;
+      displaced.z+=amount*sin(angle)*.16;
+      float depth=1.0/(1.0-displaced.z*.05*amount);
       vec2 projected=displaced.xy*depth;
       vec2 offset=projected-uCursor;
       float spread=length(offset);
-      if(spread>uRadius*1.04)projected=uCursor+offset/spread*uRadius*1.04;
+      if(spread>uRadius*1.65)projected=uCursor+offset/spread*uRadius*1.65;
       gl_Position=vec4(projected*vec2(.9/uAspect,.9),0.0,1.0);
-      gl_PointSize=(1.05+aSeed*.95+amount*.45)*uPixelRatio;
+      gl_PointSize=(1.4+aSeed*1.4+amount*1.2)*uPixelRatio;
     }
   `;
   const dustFragmentSource = `
@@ -122,10 +125,12 @@
       float point=length(gl_PointCoord-.5);
       if(point>.5) discard;
       float land=texture2D(uLand,vUV).r;
-      vec3 ocean=mix(vec3(.08,.24,.32),vec3(.19,.52,.62),vLight);
-      vec3 ground=mix(vec3(.23,.43,.33),vec3(.65,.83,.6),vLight);
+      vec3 ocean=mix(vec3(.12,.30,.40),vec3(.30,.65,.80),vLight);
+      vec3 ground=mix(vec3(.35,.60,.45),vec3(.85,.92,.68),vLight);
       vec3 color=mix(ocean,ground,land);
       color=mix(color,vec3(.91,.72,.44),vHeat*.38+uMode*.15);
+      color=mix(color,vec3(1.0,.9,.67),.2+vHeat*.4);
+      color+=(1.0-smoothstep(0.0,.23,point))*vec3(.18,.15,.1);
       float alpha=(1.0-smoothstep(.28,.5,point))*vAlpha;
       gl_FragColor=vec4(color*alpha,alpha);
     }
@@ -156,7 +161,7 @@
   };
   const initializeDust = () => {
     dustProgram=linkProgram(dustVertexSource,dustFragmentSource);
-    particleCount=coarse.matches||width<=760?26000:52000;
+    particleCount=coarse.matches||window.innerWidth<=760?26000:52000;
     const particles=new Float32Array(particleCount*4);
     for(let i=0;i<particleCount;i++) {
       const y=1-2*(i+.5)/particleCount;
@@ -177,17 +182,19 @@
   const resetDust = () => { clearDust(); dust.amount=0; };
   const impactRadius = () => {
     const globeRadius=height*.45;
-    return Math.min(coarse.matches?28:38,globeRadius*.18)/globeRadius;
+    return Math.min(coarse.matches?50:85,globeRadius*.32)/globeRadius;
   };
   const trackDust = (event) => {
     if(!ready||paused||reduced.matches||!visible||document.hidden) return;
     if(event.pointerType==='touch' && (!pointer || pointer.axis==='vertical')) return;
     const box=scene.getBoundingClientRect(), radius=height*.45;
-    dust.x=(event.clientX-box.left-width/2)/radius;
-    dust.y=(height/2-(event.clientY-box.top))/radius;
-    const distance=Math.hypot(dust.x,dust.y);
+    const x=(event.clientX-box.left-width/2)/radius;
+    const y=(height/2-(event.clientY-box.top))/radius;
+    const distance=Math.hypot(x,y);
     const reach=impactRadius()*.25;
     dust.target=Math.max(0,Math.min(1,(1+reach-distance)/reach));
+    // Keep the last patch in place while it reforms after the pointer leaves Earth.
+    if(dust.target>0){dust.x=x;dust.y=y;}
     dust.kind=event.pointerType==='touch'?'touch':'mouse';dust.until=0;
   };
   const scatter = () => {
