@@ -12,7 +12,7 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 
 ## Earth
 
-`earth.js` starts in signal view, enlarged to fill the hero artwork. Move the cursor near Earth or touch it to dissolve the surface into 3D dust; moving away reforms the globe. Drag sideways or use arrow keys to rotate. Enter/Space triggers a brief scatter. There are no on-screen instructions or pause, reset, view, or scatter buttons. Reduced-motion preferences remove automatic motion and scattering. A static local image remains available without WebGL.
+`earth.js` starts in signal view, enlarged to fill the hero artwork. The cursor scatters only a small patch under it; the rest of Earth stays intact. The surface shader and particle shader share the same brush center and radius. The radius is capped at 38 CSS pixels for a mouse, 28 for touch, and 18% of the globe radius. Displaced particles remain inside that brush. Drag sideways or use arrow keys to rotate. Enter/Space triggers a brief local scatter. There are no on-screen instructions or pause, reset, view, or scatter buttons. Reduced-motion preferences remove automatic motion and scattering. A static local image remains available without WebGL.
 
 `cursor.js` draws an elastic liquid ring for a fine mouse pointer. It stretches into a comet while moving, wraps around links and buttons, and restores the native pointer over text inputs. Holding the primary mouse button pulls nearby stars into an orbit; releasing pushes them out. Touch receives a short ripple without any scroll interception. Reduced motion, pointer cancellation, hidden tabs, and focus loss restore the native pointer and stop the effect.
 
@@ -20,7 +20,7 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 
 ## Interactive freelance services
 
-`services.js` powers a project playground. Choose among website development, Telegram bots, landing pages, redesign, API integrations, automation, and bug fixes. Name an idea, drag the glowing core, and run an illustrative browser/bot flow. The preview is a concept demonstration; it does not make external API calls or send messages.
+Services is the first section after the hero, with a highlighted navigation entry and a separate hero link. Its warm glass control dock contrasts with the cool cosmic background. `services.js` powers the project playground. Choose among website development, Telegram bots, landing pages, redesign, API integrations, automation, and bug fixes. The selected service cards connect to the preview with a brief light pulse. Name an idea, drag the glowing core, and run an illustrative browser/bot flow. The preview is a concept demonstration; it does not make external API calls or send messages.
 
 Copy brief prepares a personalized enquiry locally. If clipboard access fails, a selectable text field appears. The Telegram link opens `@ulugbekumarov_1` for the visitor to start the conversation. No enquiry is sent automatically or stored. Pricing depends on scope. Examples include SAT Forge, ChessForge, `@sattestsbot`, and `@satforgebot`.
 

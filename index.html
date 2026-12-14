@@ -34,9 +34,9 @@
         <span>ULUGBEK<br>UMAROV<span class="brand-dot">.</span></span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-services" href="#services" data-section="services">Services</a>
         <a href="#about" data-section="about">About <span>01</span></a>
         <a href="#work" data-section="work">Work <span>02</span></a>
-        <a href="#services" data-section="services">Services</a>
         <a href="#experience" data-section="experience">Journey <span>03</span></a>
         <a href="#skills" data-section="skills">Skills <span>04</span></a>
         <a href="#interests" data-section="interests">Interests</a>
@@ -65,10 +65,42 @@
       </div>
       <div class="hero-bottom">
         <p>I build websites and Telegram bots.</p>
-        <a class="round-link" href="#work"><span>See my projects</span><span class="round-arrow" aria-hidden="true">↘</span></a>
+        <div class="hero-actions"><a class="hero-services-link" href="#services">Services <span aria-hidden="true">↗</span></a><a class="round-link" href="#work"><span>Projects</span><span class="round-arrow" aria-hidden="true">↘</span></a></div>
       </div>
     </section>
     <div class="discipline-strip" aria-hidden="true"><div class="shell"><span>SECURITY</span><i>✳</i><span>EDUCATION</span><i>✳</i><span>DEVELOPMENT</span><i>✳</i><span>COMMUNITY</span><i>✳</i></div></div>
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-heading reveal"><h2 class="section-title" id="services-title">Services.</h2></div>
+        <div class="playground reveal">
+          <div class="service-switches" role="group" aria-label="Choose services for your project">
+            <button type="button" data-service="website" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v18H5ZM5 12h22M9 9.5h1m3 0h1"/></svg><span>Websites</span></button><button type="button" data-service="bot" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14a4 4 0 0 1 4 4v9H5v-9a4 4 0 0 1 4-4ZM16 6v5M11 17h1m8 0h1m-9 4h8M2 17h3m22 0h3"/></svg><span>Telegram bots</span></button><button type="button" data-service="landing" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18v22H7ZM11 10h10m-10 5h10m-10 5h6"/></svg><span>Landing pages</span></button><button type="button" data-service="redesign" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25 13a10 10 0 0 0-17-4L5 12m0-7v7h7m-5 7a10 10 0 0 0 17 4l3-3m0 7v-7h-7"/></svg><span>Redesign</span></button><button type="button" data-service="api" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 7-7 9 7 9m10-18 7 9-7 9M18 4l-4 24"/></svg><span>API integrations</span></button><button type="button" data-service="automation" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h7v7H5Zm15 9h7v7h-7ZM12 11h7a4 4 0 0 1 4 4v2M16 8l3 3-3 3"/></svg><span>Automation</span></button><button type="button" data-service="fixes" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 10 8 6m12 4 4-4M10 14H5m22 0h-5M9 20l-4 3m18-3 4 3M11 12a5 5 0 0 1 10 0v9a5 5 0 0 1-10 0Zm0 4h10M16 16v10"/></svg><span>Bug fixes</span></button>
+          </div>
+          <div class="playground-toolbar"><label for="project-idea">Your idea<input id="project-idea" type="text" maxlength="90" placeholder="A booking bot for my shop" autocomplete="off"></label><span class="demo-label">Demo</span></div>
+          <div class="project-scene" aria-label="Interactive project preview">
+            <svg class="project-wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="wire wire-web" d="M220 240 Q400 190 500 300"/><path class="wire wire-bot" d="M500 300 Q650 440 800 370"/></svg>
+            <div class="demo-browser">
+              <div class="demo-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your-idea.web</span><span class="preview-status" aria-hidden="true"></span></div>
+              <div class="demo-web-content"><span class="demo-kicker">Website preview</span><h3 id="demo-site-title">Your website</h3><div class="demo-site-lines" aria-hidden="true"><i></i><i></i></div><button type="button" class="demo-try">Try it <span aria-hidden="true">✦</span></button><div class="demo-site-tiles" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            </div>
+            <button type="button" class="idea-core" aria-label="Run your project demo. You can also drag this glowing core."><span class="core-light" aria-hidden="true"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 8 13 8-13 8Z"/></svg></button>
+            <div class="demo-telegram"><div class="demo-chat-header"><span class="bot-avatar" aria-hidden="true">✦</span><span>Your bot<small>Telegram preview</small></span><i aria-hidden="true"></i></div><div class="demo-messages"><p class="chat-bubble chat-in">Hi. How can I help?</p><p class="chat-bubble chat-out" id="demo-chat-reply">/start</p></div><button type="button" class="demo-start">Send /start <span aria-hidden="true">↗</span></button></div>
+            <div class="demo-modules" aria-hidden="true"><span data-module="api">{ API }</span><span data-module="automation">Automation</span><span data-module="fixes">Bug fix</span></div>
+          </div>
+          <div class="project-console"><p class="demo-feedback" role="status" aria-live="polite"></p><div class="brief-actions"><button class="copy-brief" type="button">Copy brief</button><a class="contact-button service-cta" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message me <span aria-hidden="true">↗</span></a></div></div>
+          <noscript><p class="builder-fallback">Websites, Telegram bots, landing pages, redesigns, API integrations, automation, and bug fixes. <a href="https://t.me/ulugbekumarov_1">Discuss your project on Telegram.</a></p></noscript>
+        </div>
+        <p class="service-terms reveal">Pricing depends on the project. Support after delivery.</p>
+        <div class="service-examples reveal">
+          <h3>More projects</h3>
+          <ul class="service-projects" aria-label="Freelance project examples">
+            <li><a class="service-project-name" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">SAT Forge <span aria-hidden="true">↗</span></a><p>Digital SAT practice platform</p></li>
+            <li><h4 class="service-project-name">ChessForge</h4><p>Online chess game</p></li>
+            <li><h4 class="service-project-name">Custom Telegram bots</h4><div class="service-bot-links"><a href="https://t.me/sattestsbot" target="_blank" rel="noopener noreferrer">@sattestsbot</a><a href="https://t.me/satforgebot" target="_blank" rel="noopener noreferrer">@satforgebot</a></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <section class="section shell" id="about" aria-labelledby="about-title">
       <div class="about-layout">
         <h2 class="section-title reveal" id="about-title">About me.</h2>
@@ -98,38 +130,6 @@
             <div><p>A Digital SAT practice platform for focused, structured preparation.</p><ul class="tags" aria-label="Project areas"><li>Digital SAT</li><li>Web development</li><li>Student tools</li></ul><div class="project-links"><a class="text-link" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">Explore the platform <span aria-hidden="true">↗</span></a><a class="text-link secondary-link" href="https://t.me/sat_forge" target="_blank" rel="noopener noreferrer">Telegram community <span aria-hidden="true">↗</span></a></div></div>
           </div>
         </article>
-      </div>
-    </section>
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="shell">
-        <div class="section-heading reveal"><h2 class="section-title" id="services-title">Freelance work.</h2></div>
-        <div class="playground reveal">
-          <div class="playground-toolbar"><label for="project-idea">Your idea<input id="project-idea" type="text" maxlength="90" placeholder="A booking bot for my shop" autocomplete="off"></label><span class="demo-label">Demo</span></div>
-          <div class="project-scene" aria-label="Interactive project preview">
-            <svg class="project-wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="wire wire-web" d="M220 240 Q400 190 500 300"/><path class="wire wire-bot" d="M500 300 Q650 440 800 370"/></svg>
-            <div class="demo-browser">
-              <div class="demo-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your-idea.web</span><span class="preview-status" aria-hidden="true"></span></div>
-              <div class="demo-web-content"><span class="demo-kicker">Website preview</span><h3 id="demo-site-title">Your website</h3><div class="demo-site-lines" aria-hidden="true"><i></i><i></i></div><button type="button" class="demo-try">Try it <span aria-hidden="true">✦</span></button><div class="demo-site-tiles" aria-hidden="true"><i></i><i></i><i></i></div></div>
-            </div>
-            <button type="button" class="idea-core" aria-label="Run your project demo. You can also drag this glowing core."><span class="core-light" aria-hidden="true"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 8 13 8-13 8Z"/></svg></button>
-            <div class="demo-telegram"><div class="demo-chat-header"><span class="bot-avatar" aria-hidden="true">✦</span><span>Your bot<small>Telegram preview</small></span><i aria-hidden="true"></i></div><div class="demo-messages"><p class="chat-bubble chat-in">Hi. How can I help?</p><p class="chat-bubble chat-out" id="demo-chat-reply">/start</p></div><button type="button" class="demo-start">Send /start <span aria-hidden="true">↗</span></button></div>
-            <div class="demo-modules" aria-hidden="true"><span data-module="api">{ API }</span><span data-module="automation">Automation</span><span data-module="fixes">Bug fix</span></div>
-          </div>
-          <div class="service-switches" role="group" aria-label="Choose services for your project">
-            <button type="button" data-service="website" aria-pressed="true">Websites</button><button type="button" data-service="bot" aria-pressed="true">Telegram bots</button><button type="button" data-service="landing" aria-pressed="false">Landing pages</button><button type="button" data-service="redesign" aria-pressed="false">Redesign</button><button type="button" data-service="api" aria-pressed="false">API integrations</button><button type="button" data-service="automation" aria-pressed="false">Automation</button><button type="button" data-service="fixes" aria-pressed="false">Bug fixes</button>
-          </div>
-          <div class="project-console"><p class="demo-feedback" role="status" aria-live="polite"></p><div class="brief-actions"><button class="copy-brief" type="button">Copy brief</button><a class="contact-button service-cta" href="https://t.me/ulugbekumarov_1" target="_blank" rel="noopener noreferrer">Message me <span aria-hidden="true">↗</span></a></div></div>
-          <noscript><p class="builder-fallback">Websites, Telegram bots, landing pages, redesigns, API integrations, automation, and bug fixes. <a href="https://t.me/ulugbekumarov_1">Discuss your project on Telegram.</a></p></noscript>
-        </div>
-        <p class="service-terms reveal">Pricing depends on the project. Support after delivery.</p>
-        <div class="service-examples reveal">
-          <h3>More projects</h3>
-          <ul class="service-projects" aria-label="Freelance project examples">
-            <li><a class="service-project-name" href="https://sat-forge.cc" target="_blank" rel="noopener noreferrer">SAT Forge <span aria-hidden="true">↗</span></a><p>Digital SAT practice platform</p></li>
-            <li><h4 class="service-project-name">ChessForge</h4><p>Online chess game</p></li>
-            <li><h4 class="service-project-name">Custom Telegram bots</h4><div class="service-bot-links"><a href="https://t.me/sattestsbot" target="_blank" rel="noopener noreferrer">@sattestsbot</a><a href="https://t.me/satforgebot" target="_blank" rel="noopener noreferrer">@satforgebot</a></div></li>
-          </ul>
-        </div>
       </div>
     </section>
     <section class="section shell" id="experience" aria-labelledby="experience-title">

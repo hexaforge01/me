@@ -32,13 +32,15 @@
     precision mediump float;
     varying vec2 vUV;
     uniform sampler2D uLand;
-    uniform float uAspect, uYaw, uTilt, uMode, uTime, uPulse, uDust;
+    uniform float uAspect, uYaw, uTilt, uMode, uTime, uPulse, uDust, uRadius;
+    uniform vec2 uCursor;
     const float PI = 3.14159265;
     void main() {
       vec2 p = (vUV - 0.5) * vec2(uAspect, 1.0) * 2.0 / 0.9;
       float r = length(p);
+      float brush = 1.0-smoothstep(uRadius*.3,uRadius,length(p-uCursor));
       if (r > 1.0) {
-        float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24 * (1.0-uDust*.85);
+        float atmosphere = exp(-(r - 1.0) * 24.0) * 0.24 * (1.0-uDust*brush*.5);
         if (r > 1.35) discard;
         gl_FragColor = vec4(vec3(0.25, 0.65, 0.70)*atmosphere, atmosphere);
         return;
@@ -66,7 +68,7 @@
       color += ripple*vec3(0.16,0.29,0.24);
       float rim = pow(1.0-n.z,3.0);
       color += rim*vec3(0.09,0.32,0.39);
-      float alpha = 1.0-smoothstep(0.05,0.86,uDust);
+      float alpha = 1.0-uDust*brush;
       gl_FragColor = vec4(color*alpha,alpha);
     }
   `;
@@ -76,7 +78,7 @@
     precision highp float;
     attribute vec3 aPosition;
     attribute float aSeed;
-    uniform float uAspect, uYaw, uTilt, uTime, uDust, uPixelRatio;
+    uniform float uAspect, uYaw, uTilt, uTime, uDust, uPixelRatio, uRadius;
     uniform vec2 uCursor;
     varying vec2 vUV;
     varying float vLight, vAlpha, vHeat;
@@ -89,19 +91,25 @@
       vLight=max(0.0,dot(p,normalize(vec3(-0.55,0.55,0.9))));
       vec2 delta=p.xy-uCursor;
       float distanceToCursor=length(delta);
-      float local=1.0-smoothstep(0.08,1.1,distanceToCursor);
+      float local=1.0-smoothstep(uRadius*.3,uRadius,distanceToCursor);
+      float amount=uDust*local*smoothstep(-.02,.12,p.z);
+      vAlpha=smoothstep(.005,.2,amount)*(.65+aSeed*.35);
+      vHeat=amount;
+      if(amount<.001){gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize=1.0;return;}
       float angle=aSeed*PI*2.0;
       vec2 direction=normalize(delta+vec2(cos(angle),sin(angle))*.075+vec2(.001));
       vec2 tangent=vec2(-direction.y,direction.x);
-      float burst=uDust*(.055+local*(.35+aSeed*.75));
+      float burst=amount*(.015+aSeed*.035);
       vec3 wander=vec3(sin(angle*3.0+uTime*.75),cos(angle*4.0-uTime*.65),sin(angle*2.0+uTime*.5));
-      vec3 displaced=p+vec3(direction*burst+tangent*uDust*local*.32,0.0)+wander*uDust*(.14+local*.22);
-      displaced.z+=uDust*local*sin(angle)*.4;
-      float depth=1.0/(1.0-displaced.z*.12*uDust);
-      gl_Position=vec4(displaced.xy*depth*vec2(.9/uAspect,.9),0.0,1.0);
-      gl_PointSize=(1.05+aSeed*.95+local*uDust*.75)*uPixelRatio;
-      vAlpha=smoothstep(-.12,.14,p.z)*smoothstep(0.015,.3,uDust)*(.6+aSeed*.4);
-      vHeat=local*uDust;
+      vec3 displaced=p+vec3(direction*burst+tangent*amount*.025,0.0)+wander*amount*.018;
+      displaced.z+=amount*sin(angle)*.04;
+      float depth=1.0/(1.0-displaced.z*.025*amount);
+      vec2 projected=displaced.xy*depth;
+      vec2 offset=projected-uCursor;
+      float spread=length(offset);
+      if(spread>uRadius*1.04)projected=uCursor+offset/spread*uRadius*1.04;
+      gl_Position=vec4(projected*vec2(.9/uAspect,.9),0.0,1.0);
+      gl_PointSize=(1.05+aSeed*.95+amount*.45)*uPixelRatio;
     }
   `;
   const dustFragmentSource = `
@@ -161,12 +169,16 @@
     }
     dustBuffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);
     gl.bufferData(gl.ARRAY_BUFFER,particles,gl.STATIC_DRAW);
-    for(const name of ['uAspect','uYaw','uTilt','uTime','uDust','uPixelRatio','uCursor','uMode']) dustUniforms[name]=gl.getUniformLocation(dustProgram,name);
+    for(const name of ['uAspect','uYaw','uTilt','uTime','uDust','uPixelRatio','uCursor','uMode','uRadius']) dustUniforms[name]=gl.getUniformLocation(dustProgram,name);
     gl.useProgram(dustProgram);gl.uniform1i(gl.getUniformLocation(dustProgram,'uLand'),0);
   };
 
   const clearDust = () => { dust.target=0; dust.until=0; };
   const resetDust = () => { clearDust(); dust.amount=0; };
+  const impactRadius = () => {
+    const globeRadius=height*.45;
+    return Math.min(coarse.matches?28:38,globeRadius*.18)/globeRadius;
+  };
   const trackDust = (event) => {
     if(!ready||paused||reduced.matches||!visible||document.hidden) return;
     if(event.pointerType==='touch' && (!pointer || pointer.axis==='vertical')) return;
@@ -174,7 +186,8 @@
     dust.x=(event.clientX-box.left-width/2)/radius;
     dust.y=(height/2-(event.clientY-box.top))/radius;
     const distance=Math.hypot(dust.x,dust.y);
-    dust.target=Math.max(0,Math.min(1,(1.65-distance)/.45));
+    const reach=impactRadius()*.25;
+    dust.target=Math.max(0,Math.min(1,(1+reach-distance)/reach));
     dust.kind=event.pointerType==='touch'?'touch':'mouse';dust.until=0;
   };
   const scatter = () => {
@@ -222,7 +235,7 @@
     for (const wave of waves) {
       ink.strokeStyle=`rgba(154,222,211,${Math.max(0,1-wave.age/1.3)*.65})`;
       ink.lineWidth=1;
-      ink.beginPath(); ink.arc(wave.x*width,wave.y*height,12+wave.age*110,0,TAU); ink.stroke();
+      ink.beginPath(); ink.arc(wave.x*width,wave.y*height,4+wave.age/1.3*impactRadius()*height*.45,0,TAU); ink.stroke();
     }
   };
 
@@ -237,6 +250,8 @@
     gl.uniform1f(uniforms.uTime,elapsed);
     gl.uniform1f(uniforms.uPulse,pulse || 1);
     gl.uniform1f(uniforms.uDust,dust.amount);
+    gl.uniform1f(uniforms.uRadius,impactRadius());
+    gl.uniform2f(uniforms.uCursor,dust.x,dust.y);
     gl.drawArrays(gl.TRIANGLES,0,6);
     if(dust.amount>.002) {
       gl.useProgram(dustProgram);gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);
@@ -247,6 +262,7 @@
       gl.uniform1f(dustUniforms.uYaw,yaw);gl.uniform1f(dustUniforms.uTilt,tilt);
       gl.uniform1f(dustUniforms.uTime,elapsed);gl.uniform1f(dustUniforms.uDust,dust.amount);
       gl.uniform1f(dustUniforms.uMode,mode);gl.uniform1f(dustUniforms.uPixelRatio,ratio);
+      gl.uniform1f(dustUniforms.uRadius,impactRadius());
       gl.uniform2f(dustUniforms.uCursor,dust.x,dust.y);
       gl.drawArrays(gl.POINTS,0,particleCount);
     }
@@ -295,11 +311,11 @@
 
   const updateHint = () => {
     const manualOnly = reduced.matches || paused;
-    drag.setAttribute('aria-label', 'Interactive Earth. Drag horizontally or use left and right arrow keys to rotate.' + (manualOnly ? '' : ' Move the cursor nearby or press Enter to scatter Earth into dust.'));
+    drag.setAttribute('aria-label', 'Interactive Earth. Drag horizontally or use left and right arrow keys to rotate.' + (manualOnly ? '' : ' Move over the surface to scatter nearby points. Press Enter for a small scatter at the center.'));
   };
   const sendSignal = (x=.5,y=.5) => {
     if (reduced.matches || paused) return;
-    pulse=.001;
+    pulse=1;
     waves.push({x,y,age:0}); if(waves.length>3) waves.shift();
     start();
   };
@@ -384,7 +400,7 @@
       gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
       surfaceBuffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,surfaceBuffer);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
-      for(const name of ['uAspect','uYaw','uTilt','uMode','uTime','uPulse','uDust']) uniforms[name]=gl.getUniformLocation(program,name);
+      for(const name of ['uAspect','uYaw','uTilt','uMode','uTime','uPulse','uDust','uCursor','uRadius']) uniforms[name]=gl.getUniformLocation(program,name);
       width=Math.max(1,scene.getBoundingClientRect().width);
       initializeDust();bindSurface();
       texture=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,texture);
