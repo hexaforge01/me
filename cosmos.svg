@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1400" viewBox="0 0 1920 1400">
+  <defs>
+    <radialGradient id="space"><stop stop-color="#153763"/><stop offset="1" stop-color="#081b3e"/></radialGradient>
+    <radialGradient id="blue"><stop stop-color="#6ed7f3" stop-opacity=".65"/><stop offset=".35" stop-color="#258fdd" stop-opacity=".48"/><stop offset="1" stop-color="#12579d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet"><stop stop-color="#ad88ee" stop-opacity=".6"/><stop offset=".45" stop-color="#6351b8" stop-opacity=".5"/><stop offset="1" stop-color="#4a3e9a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rose"><stop stop-color="#dd8cc4" stop-opacity=".42"/><stop offset=".4" stop-color="#9159b3" stop-opacity=".28"/><stop offset="1" stop-color="#8052b4" stop-opacity="0"/></radialGradient>
+    <filter id="cloud" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".004 .009" numOctaves="4" seed="23" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="210" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="dust" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".014 .024" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values=".3 0 0 0 .15 0 .35 0 0 .28 0 0 .5 0 .4 0 0 0 .32 0"/><feBlend in="SourceGraphic" mode="screen"/></filter>
+    <radialGradient id="veil"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="cloudMask"><ellipse cx="1170" cy="530" rx="1050" ry="620" fill="url(#veil)" transform="rotate(-28 1170 530)"/></mask>
+  </defs>
+  <rect width="1920" height="1400" fill="url(#space)"/>
+  <g filter="url(#cloud)"><ellipse cx="1590" cy="270" rx="800" ry="600" fill="url(#blue)"/><ellipse cx="610" cy="850" rx="800" ry="650" fill="url(#violet)"/><ellipse cx="1150" cy="520" rx="720" ry="330" transform="rotate(-35 1150 520)" fill="url(#rose)"/><ellipse cx="200" cy="100" rx="680" ry="510" fill="url(#blue)" opacity=".55"/></g>
+  <g mask="url(#cloudMask)" opacity=".38"><rect width="1920" height="1400" filter="url(#dust)" fill="transparent"/></g>
+  <g fill="#e2f5ff" opacity=".6"><circle cx="170" cy="160" r="1.1"/><circle cx="450" cy="330" r="1"/><circle cx="1100" cy="80" r="1.4"/><circle cx="1460" cy="670" r="1"/><circle cx="1640" cy="120" r="1.8"/><circle cx="980" cy="940" r="1.2"/><circle cx="1350" cy="1100" r="1.6"/><circle cx="300" cy="1150" r="1.2"/><circle cx="720" cy="700" r="1.1"/></g>
+</svg>

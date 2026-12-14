@@ -7,13 +7,7 @@
   const overlay = document.getElementById('earth-orbits');
   const drag = document.querySelector('.earth-drag');
   if (!art || !scene || !canvas || !overlay || !drag) return;
-  const controls = document.querySelector('.earth-controls');
-  const modeButton = document.querySelector('.earth-mode');
-  const resetButton = document.querySelector('.earth-reset');
-  const pauseButton = document.querySelector('.earth-pause');
-  const scatterButton = document.querySelector('.earth-scatter');
   const hint = document.getElementById('earth-hint');
-  const homeLabel = document.querySelector('.earth-home');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
   const TAU = Math.PI * 2;
@@ -22,7 +16,7 @@
   let gl, ink, program, texture, surfaceBuffer, dustProgram, dustBuffer, particleCount;
   let ready = false, visible = true, paused = false, frame = null, last = 0;
   let width = 1, height = 1, ratio = 1, elapsed = 0;
-  let yaw = homeYaw, tilt = homeTilt, velocity = 0, mode = 0, targetMode = 0;
+  let yaw = homeYaw, tilt = homeTilt, velocity = 0, mode = 1, targetMode = 1;
   let returning = false, interactionUntil = 0, pulse = 0;
   let pointer = null;
   const waves = [];
@@ -226,15 +220,6 @@
         ink.beginPath(); ink.arc(satellite.x,satellite.y,2.2+mode,0,TAU); ink.fill(); ink.shadowBlur=0;
       }
     }
-    const latitude=39.77*Math.PI/180;
-    const home=project([Math.cos(latitude)*Math.sin(homeYaw),Math.sin(latitude),Math.cos(latitude)*Math.cos(homeYaw)]);
-    homeLabel.style.opacity=home.z>.15?String(1-dust.amount):'0';
-    homeLabel.style.left=`${home.x}px`; homeLabel.style.top=`${home.y}px`;
-    if (home.z>0 && dust.amount<.6) {
-      ink.fillStyle='#f0c889'; ink.beginPath(); ink.arc(home.x,home.y,3,0,TAU); ink.fill();
-      ink.strokeStyle='#d6b07866'; ink.lineWidth=1;
-      ink.beginPath(); ink.arc(home.x,home.y,7+(reduced.matches?0:(Math.sin(elapsed*2)+1)*3),0,TAU); ink.stroke();
-    }
     for (const wave of waves) {
       ink.strokeStyle=`rgba(154,222,211,${Math.max(0,1-wave.age/1.3)*.65})`;
       ink.lineWidth=1;
@@ -311,12 +296,8 @@
 
   const updateHint = () => {
     const manualOnly = reduced.matches || paused;
-    hint.textContent = ready ? (manualOnly ? (coarse.matches?'Swipe sideways to orbit. Try Signal view.':'Drag or use arrow keys to orbit. Try Signal view.') : (coarse.matches?'Touch Earth to scatter it. Swipe sideways to rotate.':'Move near Earth to turn it into dust. Move away to reform.')) : 'One planet. Endless things to figure out.';
+    hint.textContent = ready ? (manualOnly ? 'Drag to orbit.' : (coarse.matches?'Touch to scatter. Swipe to orbit.':'Move close. Watch it scatter.')) : '';
     drag.setAttribute('aria-label', 'Interactive Earth. Drag horizontally or use left and right arrow keys to rotate.' + (manualOnly ? '' : ' Move the cursor nearby or press Enter to scatter Earth into dust.'));
-    scatterButton.disabled=manualOnly;
-    pauseButton.hidden=reduced.matches;
-    pauseButton.textContent=paused?'Resume motion':'Pause motion';
-    pauseButton.setAttribute('aria-pressed',String(paused));
   };
   const sendSignal = (x=.5,y=.5) => {
     if (reduced.matches || paused) return;
@@ -372,30 +353,12 @@
   window.addEventListener('pointercancel',event=>{release(event,true);clearDust();});
   drag.addEventListener('lostpointercapture',event=>release(event,true));
   drag.addEventListener('click',event=>{ if(event.detail===0) {sendSignal();scatter();} });
-  scatterButton.addEventListener('click',scatter);
   drag.addEventListener('keydown',(event) => {
     if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
     event.preventDefault(); returning=false; velocity=0;
     if (event.key==='Home') {yaw=homeYaw;tilt=homeTilt;}
     else yaw+=(event.key==='ArrowLeft' ? .18 : -.18);
     interactionUntil=performance.now()+6000; draw();
-  });
-  modeButton.addEventListener('click',() => {
-    targetMode=targetMode?0:1;
-    modeButton.setAttribute('aria-pressed',String(Boolean(targetMode)));
-    art.classList.toggle('signal-view',Boolean(targetMode));
-    if(reduced.matches||paused) mode=targetMode;
-    draw(); start();
-  });
-  resetButton.addEventListener('click',() => {
-    velocity=0; interactionUntil=performance.now()+8000;
-    if(reduced.matches||paused) {yaw=homeYaw;tilt=homeTilt;draw();}
-    else {returning=true;start();}
-  });
-  pauseButton.addEventListener('click',() => {
-    paused=!paused; velocity=0; waves.length=0; pulse=1; mode=targetMode;resetDust();
-    if(paused) stop(); else start();
-    updateHint(); draw();
   });
   reduced.addEventListener('change',() => {stop();velocity=0;waves.length=0;mode=targetMode;pulse=1;resetDust();updateHint();draw();start();});
   coarse.addEventListener('change',() => {updateHint();resize();});
@@ -410,8 +373,7 @@
 
   const fallback = () => {
     ready=false; stop(); resetDust();art.classList.remove('is-ready');
-    controls.hidden=true; drag.hidden=true; overlay.hidden=true;
-    homeLabel.style.opacity='0';
+    drag.hidden=true; overlay.hidden=true;
     document.querySelector('.earth-fallback').removeAttribute('aria-hidden');
     updateHint();
   };
@@ -434,7 +396,7 @@
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
       gl.uniform1i(gl.getUniformLocation(program,'uLand'),0);
-      ready=true; pulse=1; overlay.hidden=false; controls.hidden=false; drag.hidden=false;
+      ready=true; pulse=1; overlay.hidden=false; drag.hidden=false;
       document.querySelector('.earth-fallback').setAttribute('aria-hidden','true');
       resize(); updateHint(); art.classList.add('is-ready'); start();
     } catch { fallback(); }
