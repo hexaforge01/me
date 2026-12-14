@@ -19,6 +19,7 @@
   const stop=()=>{
     timers.forEach(clearTimeout);timers=[];generation++;
     playground.classList.remove('is-running');
+    playground.classList.remove('is-configuring');
     browser.classList.remove('is-active');telegram.classList.remove('is-active');
   };
   const hasWeb=()=>['website','landing','redesign'].some(key=>selected.has(key));
@@ -66,6 +67,10 @@
     const key=button.dataset.service;
     if(selected.has(key))selected.delete(key);else selected.add(key);
     update();
+    if(!motion.matches){
+      playground.classList.add('is-configuring');
+      timers.push(setTimeout(()=>playground.classList.remove('is-configuring'),700));
+    }
   }));
   input.addEventListener('input',update);
   playground.querySelector('.demo-try').addEventListener('click',run);
