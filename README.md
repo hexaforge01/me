@@ -1,25 +1,29 @@
 # Ulugbek Umarov — Portfolio
 
-A static portfolio for GitHub Pages. No build step or runtime dependencies.
+Static HTML, CSS, and JavaScript for GitHub Pages. No build step or runtime dependencies.
 
 ## Preview
 
-Run `python3 -m http.server 8000` in this directory, then open `http://localhost:8000`.
+Run `python3 -m http.server 8000` in this directory and open `http://localhost:8000`.
 
-## Interactive Earth
+## Cosmic glass design
 
-`earth.js` renders a shaded Earth with WebGL, geographic land outlines, three projected orbits, and a Bukhara marker. Bringing the cursor near Earth dissolves its surface into thousands of actual 3D particles that scatter and swirl around the pointer. Moving away draws the particles back together and restores the solid globe. On touch devices, touch Earth or use Scatter Earth for the same effect. Drag sideways or use the left/right arrow keys to rotate; Enter or Space also triggers the dust effect. Signal view switches the surface to a luminous point grid; Find Bukhara brings Uzbekistan back into view.
+`cosmos.svg` is original procedural nebula artwork. `cosmos.css` adds translucent glass surfaces, icy highlights, a floating navigation bar, and responsive layouts. `stars.js` supplies moving stars that respond to pointer proximity. Motion preferences and hidden tabs are respected.
 
-Touch gestures keep vertical page scrolling and browser pinch zoom. Vertical gestures and cancelled pointers release the dust interaction. The GPU updates 26,000 particles on smaller screens or 52,000 on desktop, with no particle simulation on the main thread. Rendering pauses off screen or in hidden tabs. Motion can be paused, and reduced-motion preferences remove automatic animation and disable scattering while retaining manual rotation and view controls. A local static Earth image remains visible when JavaScript or WebGL is unavailable.
+## Earth
 
-`earth-land.png` is a 2048×1024 land mask derived from Natural Earth's 1:110m land polygons. `earth-fallback.png` is a shaded orthographic projection made from the same mask. Map data is public domain: [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/), [source geometry](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
+`earth.js` starts in signal view. Move the cursor near Earth or touch it to dissolve the surface into 3D dust; moving away reforms the globe. Drag sideways or use arrow keys to rotate. Enter/Space triggers a brief scatter. There are no on-screen pause, reset, view, or scatter buttons. Reduced-motion preferences remove automatic motion and scattering. A static local image remains available without WebGL.
 
-## Content and interactions
+`earth-land.png` is derived from Natural Earth's public-domain 1:110m land polygons. `earth-fallback.png` uses the same geometry. [Data terms](https://www.naturalearthdata.com/about/terms-of-use/), [source geometry](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).
 
-The Interests section covers code and systems, security and Linux, chess and strategy, maths and logic, learning and teaching, and creative web experiments. Native disclosure elements work with touch, keyboard, and JavaScript disabled. General interests were selected from the owner's supplied portfolio and relevant personal chat context; private conversations and identifying details are not embedded in the site.
+## Interactive freelance services
 
-`script.js` handles accessible mobile navigation, reveal effects, section tracking, and the Uzbekistan clock. `stars.js` supplies the background star field and pointer/tap ripples. Both respect reduced motion and hidden tabs. Contact points to `@ulugbekumarov_1`; SAT Forge remains the featured project.
+`services.js` powers a project playground. Choose among website development, Telegram bots, landing pages, redesign, API integrations, automation, and bug fixes. Name an idea, drag the glowing core, and run an illustrative browser/bot flow. The preview is a concept demonstration; it does not make external API calls or send messages.
+
+Copy brief prepares a personalized enquiry locally. If clipboard access fails, a selectable text field appears. The Telegram link opens `@ulugbekumarov_1` for the visitor to start the conversation. No enquiry is sent automatically or stored. Pricing depends on scope. Examples include SAT Forge, ChessForge, `@sattestsbot`, and `@satforgebot`.
+
+Interests use native disclosures. `script.js` handles accessible mobile navigation, section tracking, the clock, and reveals. Core content and contact links remain usable without JavaScript.
 
 ## Publish
 
-Merge the portfolio update into `main`. GitHub Pages should publish the repository root at `https://hexaforge01.github.io/me/` using the existing Pages configuration.
+Merge the update into `main`. The existing GitHub Pages configuration publishes the root at `https://hexaforge01.github.io/me/`.

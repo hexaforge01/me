@@ -29,8 +29,8 @@
     ny: Math.random(),
     driftX: (Math.random() - 0.5) * 5,
     driftY: -1.5 - Math.random() * 3.5,
-    radius: 0.45 + Math.random() * 0.85,
-    opacity: 0.15 + Math.random() * 0.28,
+    radius: 0.35 + Math.random() * 1.2,
+    opacity: 0.3 + Math.random() * 0.5,
     phase: Math.random() * Math.PI * 2,
     twinkleRate: 0.3 + Math.random() * 0.5,
     warm: Math.random() > 0.82,
@@ -56,7 +56,7 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = width <= 760 ? 60 : Math.min(140, Math.max(100, Math.round(width * height / 12000)));
+    const count = width <= 760 ? 130 : Math.min(380, Math.max(230, Math.round(width * height / 4200)));
     stars = Array.from({ length: count }, (_, index) => stars[index] || createStar());
     resetOffsets();
     pointer.active = false;
